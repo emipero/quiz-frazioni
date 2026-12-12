@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Dashboard docente · Quiz Matematica</title>
+  <style>
+    :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e8edf5;background:#0b1220;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at top left,#1b2b48 0,transparent 42%),#0b1220}
+    button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:650;background:#4778ef;color:white}button:hover{filter:brightness(1.08)}button:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#26354d;color:#e8edf5}.danger{background:#7f3340}.muted{color:#9eacc2}.small{font-size:.88rem}.wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:13px;background:#4778ef;display:grid;place-items:center;font-weight:900;font-size:20px}.brand h1{font-size:1.15rem;margin:0}.brand p{margin:3px 0 0;color:#9eacc2;font-size:.86rem}.panel{background:rgba(20,31,49,.94);border:1px solid #293951;border-radius:17px;padding:22px;box-shadow:0 12px 36px #0002}.login{max-width:440px;margin:10vh auto}.login h2,.panel h2{margin:0 0 8px}.field{display:flex;flex-direction:column;gap:7px;margin:15px 0}.field label{font-size:.9rem;color:#c6d1e2;font-weight:600}.field input,.field textarea,.field select{width:100%;border:1px solid #3a4b64;border-radius:10px;background:#0d1728;color:#f1f5fb;padding:12px;outline:none}.field input:focus,.field textarea:focus,.field select:focus{border-color:#6b91ff}.field textarea{min-height:82px;resize:vertical}.hidden{display:none!important}.status{min-height:24px;margin-top:12px;color:#ffb5a8}.status.ok{color:#8ee0b0}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.tab{background:#1b2a40;color:#bdc9db}.tab.active{background:#4778ef;color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.section-title h2{margin:0;font-size:1.1rem}.quiz-list{display:flex;flex-direction:column;gap:10px}.quiz{padding:14px;border:1px solid #34445c;border-radius:12px;background:#101c2e}.quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.quiz h3{margin:0 0 5px;font-size:1rem}.pill{display:inline-block;border-radius:999px;padding:4px 9px;background:#273955;color:#c9d8f2;font-size:.75rem;white-space:nowrap}.pill.live{background:#174d3c;color:#a8f0c7}.quiz-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.quiz-actions button{padding:8px 11px;font-size:.84rem}.question-card{padding:13px;border:1px solid #34445c;border-radius:11px;margin:10px 0;background:#101c2e}.option-line{display:flex;gap:8px;align-items:center;margin:8px 0}.option-line input[type=text]{flex:1;min-width:0}.option-line button{padding:8px 10px}.notice{border:1px solid #6b5630;background:#352b19;color:#f5d89a;border-radius:11px;padding:12px;margin-bottom:16px}.table-wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:.9rem}th,td{text-align:left;padding:11px;border-bottom:1px solid #34445c;white-space:nowrap}th{color:#aebbd0;font-weight:650}.empty{padding:20px;text-align:center;color:#9eacc2;border:1px dashed #3a4b64;border-radius:12px}.footer-note{margin-top:22px;color:#8e9db3;font-size:.82rem;line-height:1.5}
+    @media(max-width:760px){.grid{grid-template-columns:1fr}.wrap{padding:18px 13px 40px}.panel{padding:17px}.top{align-items:flex-start}.top .secondary{padding:9px}.section-title{align-items:flex-start;flex-direction:column}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">Q</div><div><h1>Quiz Matematica</h1><p>Area riservata docente</p></div></div>
+      <button id="logoutBtn" class="secondary hidden" type="button">Esci</button>
+    </header>
+
+    <section id="loginPanel" class="panel login">
+      <h2>Accesso docente</h2>
+      <p class="muted small">Inserisci la password docente per gestire i quiz e consultare i risultati.</p>
+      <form id="loginForm">
+        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button type="submit" id="loginBtn">Accedi</button>
+      </form>
+      <div id="loginStatus" class="status" role="status"></div>
+    </section>
+
+    <section id="appPanel" class="hidden">
+      <div class="notice">I quiz creati da questa pagina vengono salvati come <strong>bozza</strong>. La pubblicazione non rende ancora il quiz accessibile agli studenti: il collegamento al frontend studenti sarà completato nella fase successiva.</div>
+      <nav class="tabs" aria-label="Sezioni dashboard">
+        <button class="tab active" data-tab="quizzes" type="button">I miei quiz</button>
+        <button class="tab" data-tab="create" type="button">Crea quiz</button>
+        <button class="tab" data-tab="results" type="button">Risultati</button>
+      </nav>
+
+      <section id="tab-quizzes" class="panel tab-content">
+        <div class="section-title"><div><h2>I miei quiz</h2><p class="muted small">Elenco dei quiz presenti nel database.</p></div><button id="refreshQuizzes" class="secondary" type="button">Aggiorna elenco</button></div>
+        <div id="quizList" class="quiz-list"><div class="empty">Caricamento…</div></div>
+      </section>
+
+      <section id="tab-create" class="panel tab-content hidden">
+        <h2>Crea un nuovo quiz</h2>
+        <form id="createQuizForm">
+          <div class="grid">
+            <div class="field"><label for="quizTitle">Titolo del quiz *</label><input id="quizTitle" maxlength="160" required placeholder="Es. Frazioni e numeri razionali"></div>
+            <div class="field"><label for="quizClass">Classe *</label><input id="quizClass" maxlength="80" required placeholder="Es. 2ª VEIC"></div>
+          </div>
+          <div class="field"><label for="quizDescription">Descrizione</label><textarea id="quizDescription" maxlength="1000" placeholder="Obiettivi, argomenti o indicazioni per gli studenti"></textarea></div>
+          <button type="submit" id="createQuizBtn">Crea quiz in bozza</button>
+        </form>
+        <div id="createStatus" class="status" role="status"></div>
+      </section>
+
+      <section id="tab-questions" class="panel tab-content hidden">
+        <div class="section-title"><div><h2 id="questionQuizTitle">Gestione domande</h2><p id="questionQuizMeta" class="muted small"></p></div><button id="backToQuizzes" class="secondary" type="button">Torna ai quiz</button></div>
+        <div class="grid">
+          <div>
+            <h3 class="small">Aggiungi domanda a risposta multipla</h3>
+            <form id="questionForm">
+              <div class="field"><label for="questionText">Testo della domanda *</label><textarea id="questionText" maxlength="1000" required></textarea></div>
+              <div class="field"><label>Opzioni di risposta *</label><div id="optionsContainer"></div><button id="addOption" class="secondary" type="button">+ Aggiungi opzione</button></div>
+              <div class="field"><label for="correctOption">Risposta corretta</label><select id="correctOption"></select></div>
+              <div class="field"><label for="explanation">Spiegazione (facoltativa)</label><textarea id="explanation" maxlength="1000"></textarea></div>
+              <button type="submit" id="saveQuestionBtn">Salva domanda</button>
+            </form>
+            <div id="questionStatus" class="status" role="status"></div>
+          </div>
+          <div><h3 class="small">Domande già inserite</h3><div id="questionList"><div class="empty">Seleziona un quiz.</div></div></div>
+        </div>
+      </section>
+
+      <section id="tab-results" class="panel tab-content hidden">
+        <div class="section-title"><div><h2>Risultati studenti</h2><p class="muted small">Risultati registrati nell'archivio D1.</p></div><button id="refreshResults" class="secondary" type="button">Aggiorna risultati</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Studente</th><th>Quiz</th><th>Classe</th><th>Punteggio</th><th>Percentuale</th><th>Consegna</th></tr></thead><tbody id="resultsBody"><tr><td colspan="6" class="muted">Caricamento…</td></tr></tbody></table></div>
+        <p class="footer-note">I risultati storici senza quiz_id possono non avere un titolo quiz associato.</p>
+      </section>
+      <p id="globalStatus" class="status" role="status"></p>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+      const API = "https://quiz-api.basketnotes.workers.dev";
+      const TOKEN_KEY = "quiz_docente_token";
+      let token = sessionStorage.getItem(TOKEN_KEY) || "";
+      let selectedQuiz = null;
+      let quizzesCache = [];
+      const $ = id => document.getElementById(id);
+      const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+      function status(id, message, ok=false){ const el=$(id); el.textContent=message; el.classList.toggle("ok",ok); }
+      async function api(path, options={}) {
+        const headers = { ...(options.headers || {}) };
+        if (options.body !== undefined) headers["Content-Type"] = "application/json";
+        if (token) headers.Authorization = `Bearer ${token}`;
+        const response = await fetch(API + path, { ...options, headers });
+        const raw = await response.text();
+        let data = {};
+        try { data = raw ? JSON.parse(raw) : {}; } catch { data = { error: raw || "Risposta non valida" }; }
+        if (response.status === 401) { logout(false); throw new Error(data.error || "Sessione scaduta. Accedi di nuovo."); }
+        if (!response.ok) throw new Error(data.error || `Errore HTTP ${response.status}`);
+        return data;
+      }
+      function showApp(){ $("loginPanel").classList.add("hidden"); $("appPanel").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden"); }
+      function showLogin(){ $("loginPanel").classList.remove("hidden"); $("appPanel").classList.add("hidden"); $("logoutBtn").classList.add("hidden"); }
+      function logout(showMessage=true){ token=""; sessionStorage.removeItem(TOKEN_KEY); showLogin(); if(showMessage) status("loginStatus","Sessione terminata."); }
+      async function loadQuizzes(){
+        const list=$("quizList"); list.innerHTML='<div class="empty">Caricamento…</div>';
+        try {
+          quizzesCache = await api("/quiz");
+          if (!Array.isArray(quizzesCache) || !quizzesCache.length){ list.innerHTML='<div class="empty">Non hai ancora creato quiz. Vai su “Crea quiz” per iniziare.</div>'; return; }
+          list.innerHTML = quizzesCache.map(q => `<article class="quiz"><div class="quiz-head"><div><h3>${esc(q.titolo)}</h3><div class="muted small">${esc(q.classe)} · ${Number(q.numero_domande)||0} domande</div><div class="muted small">ID: ${esc(q.id)}</div></div><span class="pill ${q.stato === "pubblicato" ? "live" : ""}">${esc(q.stato || "bozza")}</span></div><div class="quiz-actions"><button data-action="questions" data-id="${esc(q.id)}" type="button">Gestisci domande</button><button class="secondary" data-action="publish" data-id="${esc(q.id)}" data-state="${q.stato === "pubblicato" ? "bozza" : "pubblicato"}" type="button">${q.stato === "pubblicato" ? "Rimetti in bozza" : "Segna pubblicato"}</button></div></article>`).join("");
+        } catch(e){ list.innerHTML=`<div class="empty">${esc(e.message)}</div>`; }
+      }
+      async function openQuestions(id){
+        selectedQuiz = quizzesCache.find(q => q.id === id) || {id};
+        $("questionQuizTitle").textContent = selectedQuiz.titolo || "Gestione domande";
+        $("questionQuizMeta").textContent = `${selectedQuiz.classe || ""} · ID ${id}`;
+        switchTab("questions"); await loadQuestions();
+      }
+      async function loadQuestions(){
+        const box=$("questionList"); box.innerHTML='<div class="empty">Caricamento…</div>';
+        try {
+          const questions=await api(`/quiz/${encodeURIComponent(selectedQuiz.id)}/questions`);
+          if(!questions.length){box.innerHTML='<div class="empty">Nessuna domanda inserita.</div>';return;}
+          box.innerHTML=questions.map((q,i)=>`<article class="question-card"><strong>${i+1}. ${esc(q.testo)}</strong><ol>${(q.opzioni||[]).map((o,j)=>`<li>${esc(o)} ${j===q.rispostaCorretta?"<span class='pill live'>Corretta</span>":""}</li>`).join("")}</ol>${q.spiegazione?`<p class="muted small">${esc(q.spiegazione)}</p>`:""}</article>`).join("");
+        } catch(e){box.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
+      }
+      function renderOptionInputs(values=["","","",""]){
+        const container=$("optionsContainer"); container.innerHTML=values.map((v,i)=>`<div class="option-line"><input type="text" maxlength="300" aria-label="Opzione ${i+1}" placeholder="Opzione ${i+1}" value="${esc(v)}"><button class="danger" data-remove-option="${i}" type="button" aria-label="Rimuovi opzione ${i+1}">×</button></div>`).join(""); updateCorrectOptions();
+      }
+      function optionValues(){return [...$("optionsContainer").querySelectorAll('input[type="text"]')].map(i=>i.value.trim());}
+      function updateCorrectOptions(){
+        const values=optionValues(); const select=$("correctOption"); const previous=Number(select.value||0);
+        select.innerHTML=values.map((v,i)=>`<option value="${i}">Opzione ${i+1}${v?": "+esc(v):""}</option>`).join("");
+        select.value=String(Math.min(previous,Math.max(0,values.length-1)));
+      }
+      async function loadResults(){
+        const body=$("resultsBody"); body.innerHTML='<tr><td colspan="6" class="muted">Caricamento…</td></tr>';
+        try{
+          const rows=await api("/dashboard");
+          if(!rows.length){body.innerHTML='<tr><td colspan="6" class="muted">Nessun risultato registrato.</td></tr>';return;}
+          body.innerHTML=rows.map(r=>`<tr><td>${esc(r.nome)}</td><td>${esc(r.quiz_titolo || "Quiz storico / non associato")}</td><td>${esc(r.quiz_classe || "—")}</td><td>${esc(r.punteggio)} / ${esc(r.totale)}</td><td>${esc(r.percentuale)}%</td><td>${esc(r.data_consegna ? new Date(r.data_consegna).toLocaleString("it-IT") : "—")}</td></tr>`).join("");
+        }catch(e){body.innerHTML=`<tr><td colspan="6">${esc(e.message)}</td></tr>`;}
+      }
+      function switchTab(name){
+        document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+        document.querySelectorAll(".tab-content").forEach(s=>s.classList.toggle("hidden",s.id!==`tab-${name}`));
+      }
+      $("loginForm").addEventListener("submit",async e=>{
+        e.preventDefault(); status("loginStatus","Accesso in corso…"); $("loginBtn").disabled=true;
+        try{const result=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("password").value})});const data=await result.json();if(!result.ok)throw new Error(data.error||"Accesso non riuscito");token=data.token;sessionStorage.setItem(TOKEN_KEY,token);$("password").value="";showApp();status("globalStatus","Accesso effettuato.",true);await loadQuizzes();}
+        catch(err){status("loginStatus",err.message);}finally{$("loginBtn").disabled=false;}
+      });
+      $("logoutBtn").addEventListener("click",()=>logout());
+      document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",async()=>{switchTab(b.dataset.tab);if(b.dataset.tab==="quizzes")await loadQuizzes();if(b.dataset.tab==="results")await loadResults();}));
+      $("refreshQuizzes").addEventListener("click",loadQuizzes);
+      $("refreshResults").addEventListener("click",loadResults);
+      $("backToQuizzes").addEventListener("click",()=>{switchTab("quizzes");loadQuizzes();});
+      $("createQuizForm").addEventListener("submit",async e=>{
+        e.preventDefault(); status("createStatus","Salvataggio in corso…"); $("createQuizBtn").disabled=true;
+        try{const result=await api("/quiz",{method:"POST",body:JSON.stringify({titolo:$("quizTitle").value,classe:$("quizClass").value,descrizione:$("quizDescription").value})});status("createStatus",`Quiz creato: ${result.id} (bozza).`,true);$("createQuizForm").reset();await loadQuizzes();}
+        catch(err){status("createStatus",err.message);}finally{$("createQuizBtn").disabled=false;}
+      });
+      $("quizList").addEventListener("click",async e=>{
+        const button=e.target.closest("button[data-action]");if(!button)return;
+        if(button.dataset.action==="questions"){await openQuestions(button.dataset.id);return;}
+        if(button.dataset.action==="publish"){
+          const state=button.dataset.state;
+          if(state==="pubblicato"&&!confirm("Segnare questo quiz come pubblicato? La pagina studenti non è ancora collegata."))return;
+          try{await api(`/quiz/${encodeURIComponent(button.dataset.id)}`,{method:"PATCH",body:JSON.stringify({stato:state})});await loadQuizzes();}
+          catch(err){status("globalStatus",err.message);}
+        }
+      });
+      $("optionsContainer").addEventListener("input",updateCorrectOptions);
+      $("optionsContainer").addEventListener("click",e=>{const b=e.target.closest("button[data-remove-option]");if(!b)return;const values=optionValues();if(values.length<=2){status("questionStatus","Servono almeno due opzioni.");return;}values.splice(Number(b.dataset.removeOption),1);renderOptionInputs(values);});
+      $("addOption").addEventListener("click",()=>{const values=optionValues();if(values.length>=6){status("questionStatus","Puoi inserire al massimo 6 opzioni.");return;}values.push("");renderOptionInputs(values);});
+      $("questionForm").addEventListener("submit",async e=>{
+        e.preventDefault();if(!selectedQuiz)return;const options=optionValues();
+        if(options.length<2||options.some(v=>!v)){status("questionStatus","Inserisci almeno due opzioni e completa tutti i campi.");return;}
+        status("questionStatus","Salvataggio domanda…");$("saveQuestionBtn").disabled=true;
+        try{await api(`/quiz/${encodeURIComponent(selectedQuiz.id)}/questions`,{method:"POST",body:JSON.stringify({testo:$("questionText").value,opzioni:options,rispostaCorretta:Number($("correctOption").value),spiegazione:$("explanation").value})});status("questionStatus","Domanda salvata.",true);$("questionForm").reset();renderOptionInputs(["","","",""]);await loadQuestions();await loadQuizzes();}
+        catch(err){status("questionStatus",err.message);}finally{$("saveQuestionBtn").disabled=false;}
+      });
+      renderOptionInputs(["","","",""]);
+      if(token){showApp();loadQuizzes().catch(()=>{});}else showLogin();
+    })();
+  </script>
+</body>
+</html>
