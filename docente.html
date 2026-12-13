@@ -3,198 +3,216 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101827">
-  <title>Dashboard docente · Quiz Matematica</title>
+  <meta name="theme-color" content="#0b1020">
+  <title>Quiz Matematica · Area docente</title>
   <style>
-    :root{color-scheme:dark;--bg:#080d19;--surface:#111a2b;--surface2:#162238;--surface3:#1c2a43;--line:#283852;--text:#edf3ff;--muted:#91a1bb;--blue:#6488ff;--cyan:#50c9e8;--green:#39c98a;--amber:#f2b95f;--red:#f07883;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
-    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 12% 0%,rgba(57,91,170,.22),transparent 34%),radial-gradient(ellipse at 90% 15%,rgba(43,142,171,.10),transparent 28%),var(--bg)}
-    button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:11px;padding:11px 16px;font-weight:700;color:white;background:linear-gradient(135deg,#668aff,#4568e8);box-shadow:0 6px 18px #345be533;transition:transform .16s ease,filter .16s ease,border-color .16s ease}button:hover{filter:brightness(1.1);transform:translateY(-1px)}button:active{transform:translateY(0)}button:disabled{opacity:.48;cursor:not-allowed;transform:none}.secondary{background:#1b2940;color:#dce7fa;border-color:#30425f;box-shadow:none}.danger{background:#492632;color:#ffbdc4;border-color:#70404d;box-shadow:none}.muted{color:var(--muted)}.small{font-size:.86rem}.hidden{display:none!important}
-    .wrap{width:min(1500px,100%);margin:0 auto;padding:26px 30px 56px}.top{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:0 0 26px;padding:0 2px}.brand{display:flex;align-items:center;gap:14px}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#7193ff,#4264df);display:grid;place-items:center;font-weight:950;font-size:23px;box-shadow:0 10px 28px #456be755}.brand h1{font-size:1.16rem;letter-spacing:.01em;margin:0;font-weight:800}.brand p{margin:4px 0 0;color:var(--muted);font-size:.84rem}.top:after{content:"AREA DOCENTE";margin-left:auto;margin-right:12px;color:#7184a5;font-size:.7rem;font-weight:800;letter-spacing:.16em}.top #logoutBtn{order:3}
-    .panel{background:linear-gradient(145deg,rgba(19,30,49,.97),rgba(14,23,39,.97));border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 18px 55px #0003}.login{max-width:460px;margin:10vh auto;padding:34px}.login h2,.panel h2{margin:0 0 8px;letter-spacing:-.025em}.login h2{font-size:1.5rem}.login .muted{line-height:1.6}.field{display:flex;flex-direction:column;gap:8px;margin:17px 0}.field label{font-size:.84rem;color:#c5d2e7;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid #30415d;border-radius:11px;background:#0b1424;color:var(--text);padding:13px 14px;outline:none;transition:border-color .15s,box-shadow .15s}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #6488ff22}.field textarea{min-height:94px;resize:vertical}.status{min-height:23px;margin-top:12px;color:#ff9da7;font-size:.88rem}.status.ok{color:#73e0ad}
-    #appPanel{display:grid;grid-template-columns:248px minmax(0,1fr);grid-template-rows:auto auto auto;gap:0 24px;align-items:start}.notice{grid-column:2;grid-row:1;border:1px solid #66502e;background:linear-gradient(120deg,#302719,#282316);color:#f2d69a;border-radius:13px;padding:13px 16px;margin-bottom:18px;font-size:.86rem;line-height:1.5}.tabs{grid-column:1;grid-row:1 / span 5;position:sticky;top:20px;display:flex;flex-direction:column;gap:8px;margin:0;padding:14px;background:rgba(15,25,42,.86);border:1px solid var(--line);border-radius:18px;min-height:230px}.tab{width:100%;text-align:left;background:transparent;color:#9eacc4;border:1px solid transparent;box-shadow:none;padding:14px 15px;border-radius:12px;font-size:.9rem}.tab:before{display:inline-grid;place-items:center;width:27px;height:27px;margin-right:11px;border-radius:8px;background:#23334e;color:#a9bcff;font-size:.9rem;vertical-align:middle}.tab[data-tab="quizzes"]:before{content:"▦"}.tab[data-tab="create"]:before{content:"＋"}.tab[data-tab="results"]:before{content:"▤"}.tab.active{background:linear-gradient(100deg,#263d70,#1d3154);border-color:#3b5790;color:#fff;box-shadow:inset 3px 0 #7897ff}.tab.active:before{background:#526fca;color:#fff}.tab-content{grid-column:2;grid-row:auto;min-width:0;margin-bottom:18px}.tab-content h2{font-size:1.25rem}.section-title{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:22px}.section-title h2{margin:0 0 5px;font-size:1.25rem}.section-title p{margin:0}.section-title button{white-space:nowrap}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.quiz-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}.quiz{padding:19px;border:1px solid #2c3d59;border-radius:16px;background:linear-gradient(145deg,#17253c,#111d30);transition:border-color .18s,transform .18s;min-width:0}.quiz:hover{border-color:#526b9a;transform:translateY(-2px)}.quiz-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.quiz h3{margin:0 0 8px;font-size:1.02rem;line-height:1.35}.quiz-head .muted{line-height:1.55}.pill{display:inline-block;border-radius:999px;padding:5px 10px;background:#273955;color:#c9d8f2;font-size:.72rem;font-weight:750;white-space:nowrap;border:1px solid #3b5275}.pill.live{background:#123e34;color:#8ce7bd;border-color:#246c57}.quiz-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.quiz-actions button{padding:9px 12px;font-size:.8rem}.question-card{padding:16px;border:1px solid #2d405e;border-radius:14px;margin:11px 0;background:#111e32;line-height:1.55}.question-card ol{padding-left:22px;color:#c3d0e4}.question-card li{padding:3px 0}.option-line{display:flex;gap:8px;align-items:center;margin:9px 0}.option-line input[type=text]{flex:1;min-width:0;border:1px solid #30415d;border-radius:10px;background:#0b1424;color:var(--text);padding:11px 12px;outline:none}.option-line input:focus{border-color:var(--blue)}.option-line button{padding:8px 11px}.notice strong{color:#fff0c8}
-    .table-wrap{overflow:auto;border:1px solid #2a3b56;border-radius:14px;background:#101b2d}table{border-collapse:collapse;width:100%;font-size:.87rem}th,td{text-align:left;padding:14px 15px;border-bottom:1px solid #263650;white-space:nowrap}th{color:#9eafca;font-weight:750;font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;background:#17243a}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#17263d}.empty{padding:27px;text-align:center;color:#91a1bb;border:1px dashed #3b4e6d;border-radius:14px;background:#101b2b}.footer-note{margin-top:16px;color:#8293af;font-size:.8rem;line-height:1.55}#globalStatus{grid-column:2}
-    @media(max-width:900px){.wrap{padding:20px 17px 42px}#appPanel{grid-template-columns:205px minmax(0,1fr);gap:0 16px}.panel{padding:20px}.grid{gap:15px}}
-    @media(max-width:680px){.wrap{padding:15px 12px 32px}.top{margin-bottom:18px}.top:after{display:none}.brand{gap:10px}.logo{width:42px;height:42px}.brand h1{font-size:1rem}.panel{padding:17px;border-radius:16px}#appPanel{display:flex;flex-direction:column;gap:12px}.notice{order:0;width:100%;margin:0}.tabs{order:1;position:static;width:100%;min-height:0;flex-direction:row;padding:7px;gap:5px;overflow-x:auto}.tab{width:auto;flex:1;min-width:max-content;text-align:center;padding:9px 11px;font-size:.8rem}.tab:before{display:none}.tab-content{order:2;width:100%;margin:0}.section-title{align-items:flex-start;flex-direction:column}.section-title button{width:100%}.grid{grid-template-columns:1fr}.quiz-list{grid-template-columns:1fr}.login{margin:7vh auto;padding:25px}#globalStatus{order:3;width:100%}th,td{padding:11px 12px}}
+    :root{color-scheme:dark;--bg:#0b1020;--sidebar:#0e1628;--panel:#131e32;--panel2:#18263e;--panel3:#202f49;--line:#293a56;--text:#eef3ff;--muted:#91a1bb;--blue:#7896ff;--cyan:#54c9e8;--green:#42d39a;--amber:#f3bd65;--red:#f17f8b;--shadow:0 18px 48px #0003;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}html{min-height:100%;background:var(--bg)}body{margin:0;min-height:100vh;color:var(--text);background:radial-gradient(ellipse at 75% -10%,#344b8a33,transparent 35%),var(--bg)}button,input,textarea,select{font:inherit}button{cursor:pointer;border:1px solid transparent;border-radius:11px;padding:10px 14px;font-weight:700;color:white;background:linear-gradient(135deg,#7794ff,#526fe5);box-shadow:0 7px 20px #526fe533;transition:.16s}button:hover{filter:brightness(1.09);transform:translateY(-1px)}button:disabled{opacity:.5;cursor:not-allowed;transform:none}.btn-secondary{background:#1b2a43;color:#dce7fa;border-color:#344967;box-shadow:none}.btn-quiet{background:transparent;color:#aebbd0;border-color:transparent;box-shadow:none}.btn-danger{background:#482a35;color:#ffc2c8;border-color:#74404c;box-shadow:none}.hidden{display:none!important}.muted{color:var(--muted)}.small{font-size:.84rem}.eyebrow{font-size:.69rem;letter-spacing:.14em;text-transform:uppercase;color:#8295b5;font-weight:800}.app-shell{min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:254px;padding:24px 16px;background:linear-gradient(180deg,#111c31,#0c1425);border-right:1px solid #263650;display:flex;flex-direction:column;z-index:10}.brand{display:flex;align-items:center;gap:12px;padding:0 9px 26px}.brand-mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#88a2ff,#4d68df);display:grid;place-items:center;font-size:22px;font-weight:950;box-shadow:0 10px 28px #5877ed55}.brand-name{font-weight:850;letter-spacing:.01em}.brand-sub{font-size:.76rem;color:var(--muted);margin-top:3px}.nav-label{padding:9px 12px 8px;color:#667995;font-size:.66rem;font-weight:850;letter-spacing:.14em;text-transform:uppercase}.nav{display:grid;gap:5px}.nav button{display:flex;align-items:center;gap:12px;width:100%;padding:12px 13px;text-align:left;background:transparent;color:#aab8cf;border:1px solid transparent;box-shadow:none;font-size:.88rem}.nav button .ico{width:24px;text-align:center;font-size:1.04rem}.nav button.active{background:linear-gradient(100deg,#2b4273,#1b2c4b);border-color:#3b568b;color:#fff;box-shadow:inset 3px 0 #86a0ff}.nav button:hover{background:#1b2a43}.sidebar-bottom{margin-top:auto;border-top:1px solid #263650;padding:16px 8px 0}.account{display:flex;align-items:center;gap:10px}.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#273c63;color:#cbd8ff;font-weight:800}.account-name{font-size:.82rem;font-weight:750}.account-role{font-size:.72rem;color:var(--muted);margin-top:2px}.main{margin-left:254px;min-height:100vh}.topbar{height:78px;padding:0 34px;border-bottom:1px solid #202f48;display:flex;align-items:center;justify-content:space-between;background:#0d1526cc;backdrop-filter:blur(16px);position:sticky;top:0;z-index:8}.breadcrumb{font-size:.82rem;color:#91a1bb}.breadcrumb strong{color:#eef3ff}.top-actions{display:flex;align-items:center;gap:10px}.connection{display:flex;align-items:center;gap:7px;font-size:.75rem;color:#9eb0ca;padding:8px 11px;border:1px solid #2b3c58;border-radius:999px;background:#111d30}.dot{width:7px;height:7px;border-radius:50%;background:#48d69c;box-shadow:0 0 10px #48d69c88}.content{max-width:1540px;margin:0 auto;padding:32px 34px 60px}.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:25px}.page-head h1{font-size:1.72rem;letter-spacing:-.04em;margin:0 0 7px}.page-head p{margin:0;color:var(--muted);font-size:.9rem}.page-actions{display:flex;gap:9px;flex-wrap:wrap}.notice{border:1px solid #65502f;background:linear-gradient(110deg,#302719,#241f19);color:#f1d59c;border-radius:13px;padding:12px 15px;margin-bottom:22px;font-size:.82rem;line-height:1.55}.notice strong{color:#fff0c8}.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin-bottom:19px}.kpi{position:relative;overflow:hidden;padding:19px 19px 17px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(145deg,#192740,#121d30);box-shadow:0 9px 28px #0002}.kpi:after{content:"";position:absolute;width:95px;height:95px;border-radius:50%;right:-30px;top:-35px;background:var(--glow,#7896ff);opacity:.09;filter:blur(2px)}.kpi-top{display:flex;justify-content:space-between;align-items:center;color:#a8b7ce;font-size:.78rem;font-weight:700}.kpi-icon{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:#263a5b;color:#a9bcff;font-size:1rem}.kpi-value{font-size:2rem;font-weight:850;letter-spacing:-.055em;margin:12px 0 3px;font-variant-numeric:tabular-nums}.kpi-foot{font-size:.73rem;color:#8497b5}.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.85fr);gap:17px;margin-bottom:18px}.panel{border:1px solid var(--line);border-radius:17px;background:linear-gradient(145deg,#152239,#111b2d);box-shadow:0 10px 32px #0002;min-width:0}.panel-pad{padding:20px}.panel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:17px}.panel-head h2{font-size:1rem;margin:0 0 5px;letter-spacing:-.02em}.panel-head p{margin:0;color:var(--muted);font-size:.76rem}.chart-area{height:230px;position:relative}.chart-area svg{width:100%;height:100%;overflow:visible}.chart-grid{stroke:#2a3a54;stroke-width:1;stroke-dasharray:3 5}.chart-line{fill:none;stroke:#82a0ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.chart-fill{fill:url(#chartGradient);opacity:.28}.chart-point{fill:#9db2ff;stroke:#192943;stroke-width:3}.chart-label{fill:#8497b4;font-size:10px}.empty-chart{height:100%;display:grid;place-items:center;text-align:center;color:#8294b0;font-size:.82rem;border:1px dashed #354865;border-radius:12px;padding:20px}.distribution{display:grid;gap:14px}.dist-row{display:grid;grid-template-columns:62px 1fr 32px;gap:10px;align-items:center;font-size:.75rem;color:#aab8ce}.dist-track{height:9px;border-radius:99px;background:#26364f;overflow:hidden}.dist-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#6586f3,#58c8df);width:0}.recent-list{display:grid;gap:0}.recent-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #263650}.recent-item:last-child{border-bottom:0}.recent-name{font-size:.82rem;font-weight:750}.recent-meta{font-size:.72rem;color:var(--muted);margin-top:4px}.score{font-weight:800;font-variant-numeric:tabular-nums}.section{display:none}.section.active{display:block}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:17px;flex-wrap:wrap}.toolbar-left,.toolbar-right{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.control{border:1px solid #344763;background:#0e192b;color:var(--text);border-radius:10px;padding:10px 12px;outline:none;min-height:40px}.control:focus{border-color:#7896ff;box-shadow:0 0 0 3px #7896ff22}.control::placeholder{color:#6f819d}.search{min-width:220px}.quiz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(285px,1fr));gap:14px}.quiz-card{border:1px solid #30415d;border-radius:15px;background:linear-gradient(145deg,#192941,#121e31);padding:18px;transition:.18s;min-width:0}.quiz-card:hover{border-color:#526b9a;transform:translateY(-2px)}.quiz-card-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.quiz-card h3{margin:0 0 7px;font-size:.98rem;line-height:1.35}.quiz-meta{color:#93a5c0;font-size:.76rem;line-height:1.6}.pill{display:inline-flex;align-items:center;border:1px solid #3b5275;border-radius:999px;padding:5px 9px;background:#263955;color:#d0def5;font-size:.68rem;font-weight:800;white-space:nowrap}.pill.live{background:#123d34;color:#8ce7bd;border-color:#286b58}.pill.draft{background:#3b3020;color:#f1d092;border-color:#66502e}.pill.archived{background:#303746;color:#aab5c7;border-color:#48536a}.quiz-stats{display:flex;gap:16px;margin:17px 0 14px;padding:11px 0;border-top:1px solid #2a3c58;border-bottom:1px solid #2a3c58}.quiz-stat{font-size:.72rem;color:#8fa1bd}.quiz-stat strong{display:block;color:#e8efff;font-size:.95rem;margin-bottom:2px}.quiz-actions{display:flex;gap:7px;flex-wrap:wrap}.quiz-actions button{font-size:.74rem;padding:8px 10px}.table-wrap{overflow:auto;border:1px solid #2c3d58;border-radius:13px;background:#101b2c}table{width:100%;border-collapse:collapse;font-size:.81rem}th,td{text-align:left;padding:13px 14px;border-bottom:1px solid #263650;white-space:nowrap}th{background:#192740;color:#9eafca;text-transform:uppercase;letter-spacing:.07em;font-size:.67rem;font-weight:850}tbody tr:last-child td{border-bottom:0}tbody tr:hover{background:#182840}.empty{padding:28px;text-align:center;color:#91a1bb;border:1px dashed #3b4e6d;border-radius:13px;background:#101b2b}.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}.field label{font-size:.78rem;color:#c4d1e6;font-weight:750}.field input,.field textarea,.field select{width:100%;border:1px solid #344763;border-radius:10px;background:#0d1829;color:var(--text);padding:12px 13px;outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #7896ff22}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.status{min-height:20px;margin-top:10px;font-size:.8rem;color:#ff9da7}.status.ok{color:#73e0ad}.question-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,.9fr);gap:18px}.option-line{display:flex;gap:8px;align-items:center;margin:8px 0}.option-line input{flex:1;min-width:0;border:1px solid #344763;border-radius:9px;background:#0d1829;color:var(--text);padding:10px}.question-card{padding:14px;border:1px solid #30415d;border-radius:12px;margin:10px 0;background:#111e32;font-size:.83rem;line-height:1.55}.question-card ol{padding-left:22px;color:#c3d0e4}.question-card li{padding:3px 0}.question-card .correct{color:#82e0b3;font-size:.7rem;font-weight:800}.filter-row{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px}.filter-row .control{min-width:145px}.metric-inline{font-size:.73rem;color:#9aabc4}.login-card{max-width:440px;margin:10vh auto;padding:30px}.login-card h1{margin:0 0 8px;font-size:1.5rem}.login-card p{color:var(--muted);font-size:.85rem;line-height:1.55}.login-wrap{min-height:100vh;display:grid;place-items:start center;padding:8vh 20px}.login-logo{display:flex;align-items:center;gap:11px;margin-bottom:24px}.mobile-menu{display:none}.toast{position:fixed;right:24px;bottom:22px;z-index:30;padding:12px 16px;border:1px solid #405675;border-radius:12px;background:#172740;color:#edf3ff;box-shadow:var(--shadow);font-size:.82rem;max-width:min(420px,calc(100vw - 32px))}.toast.error{border-color:#854957;color:#ffc2c8}.muted-note{font-size:.75rem;color:#8092af;line-height:1.5;margin-top:12px}.footer{margin-top:25px;color:#657894;font-size:.7rem;text-align:center}
+    @media(max-width:1100px){.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}.content{padding:26px 24px 50px}}
+    @media(max-width:760px){.sidebar{width:250px;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow)}.sidebar.open{transform:translateX(0)}.main{margin-left:0}.topbar{height:66px;padding:0 16px}.mobile-menu{display:inline-flex}.content{padding:22px 15px 40px}.page-head{flex-direction:column}.page-head h1{font-size:1.45rem}.page-actions{width:100%}.page-actions button{flex:1}.connection{display:none}.kpi-grid{gap:10px}.kpi{padding:15px}.kpi-value{font-size:1.7rem}.dashboard-grid{gap:12px}.panel-pad{padding:16px}.question-layout,.form-grid{grid-template-columns:1fr}.search{min-width:0;width:100%}.toolbar{align-items:stretch}.toolbar-left,.toolbar-right{width:100%}.toolbar-left>*{flex:1}.quiz-grid{grid-template-columns:1fr}.table-wrap{margin:0 -1px}th,td{padding:11px 12px}.login-card{margin:0;width:100%}}
+    @media(max-width:420px){.kpi-grid{grid-template-columns:1fr 1fr}.kpi-top{font-size:.68rem}.kpi-value{font-size:1.5rem}.kpi-foot{font-size:.65rem}.topbar .breadcrumb{font-size:.72rem}}
   </style>
 </head>
 <body>
-  <main class="wrap">
-    <header class="top">
-      <div class="brand"><div class="logo">Q</div><div><h1>Quiz Matematica</h1><p>Area riservata docente</p></div></div>
-      <button id="logoutBtn" class="secondary hidden" type="button">Esci</button>
-    </header>
-
-    <section id="loginPanel" class="panel login">
-      <h2>Accesso docente</h2>
-      <p class="muted small">Inserisci la password docente per gestire i quiz e consultare i risultati.</p>
+  <div id="loginView" class="login-wrap">
+    <section class="panel login-card">
+      <div class="login-logo"><div class="brand-mark">Q</div><div><div class="brand-name">Quiz Matematica</div><div class="brand-sub">Area riservata docente</div></div></div>
+      <div class="eyebrow">Accesso sicuro</div>
+      <h1>Bentornato</h1>
+      <p>Accedi per gestire i quiz, consultare i risultati e monitorare l'attività delle classi.</p>
       <form id="loginForm">
-        <div class="field"><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required></div>
-        <button type="submit" id="loginBtn">Accedi</button>
+        <div class="field"><label for="password">Password docente</label><input id="password" type="password" autocomplete="current-password" required placeholder="Inserisci la password"></div>
+        <button id="loginBtn" type="submit" style="width:100%;margin-top:7px">Accedi alla dashboard →</button>
       </form>
       <div id="loginStatus" class="status" role="status"></div>
     </section>
+  </div>
 
-    <section id="appPanel" class="hidden">
-      <div class="notice"><strong>Nota operativa:</strong> i quiz creati vengono salvati come bozze. La pubblicazione non li rende ancora accessibili agli studenti: il collegamento al frontend studenti sarà completato nella fase successiva.</div>
-      <nav class="tabs" aria-label="Sezioni dashboard">
-        <button class="tab active" data-tab="quizzes" type="button">I miei quiz</button>
-        <button class="tab" data-tab="create" type="button">Crea quiz</button>
-        <button class="tab" data-tab="results" type="button">Risultati</button>
+  <div id="appView" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="brand"><div class="brand-mark">Q</div><div><div class="brand-name">Quiz Matematica</div><div class="brand-sub">Piattaforma docente</div></div></div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav" aria-label="Navigazione principale">
+        <button class="active" data-page="overview"><span class="ico">◫</span>Panoramica</button>
+        <button data-page="quizzes"><span class="ico">▤</span>I miei quiz</button>
+        <button data-page="create"><span class="ico">＋</span>Crea quiz</button>
+        <button data-page="classes"><span class="ico">▦</span>Classi</button>
+        <button data-page="analytics"><span class="ico">⌁</span>Statistiche</button>
+        <button data-page="students"><span class="ico">♙</span>Studenti</button>
+        <button data-page="results"><span class="ico">☷</span>Risultati</button>
       </nav>
+      <div class="sidebar-bottom"><div class="account"><div class="avatar">D</div><div><div class="account-name">Docente</div><div class="account-role">Account amministratore</div></div></div><button id="logoutBtn" class="btn-quiet" style="width:100%;margin-top:13px;text-align:left">↪ &nbsp;Esci</button></div>
+    </aside>
 
-      <section id="tab-quizzes" class="panel tab-content">
-        <div class="section-title"><div><h2>I miei quiz</h2><p class="muted small">Elenco dei quiz presenti nel database.</p></div><button id="refreshQuizzes" class="secondary" type="button">↻ &nbsp;Aggiorna elenco</button></div>
-        <div id="quizList" class="quiz-list"><div class="empty">Caricamento…</div></div>
-      </section>
+    <main class="main">
+      <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button id="mobileMenu" class="btn-secondary mobile-menu" type="button" aria-label="Apri menu">☰</button><div class="breadcrumb">Quiz Matematica <span style="color:#536783"> / </span> <strong id="breadcrumbCurrent">Panoramica</strong></div></div><div class="top-actions"><div class="connection">Cloudflare API</div><button id="topRefresh" class="btn-secondary" type="button">↻ Aggiorna</button></div></header>
+      <div class="content">
+        <div class="notice"><strong>Nota operativa:</strong> i quiz possono essere impostati come pubblicati, ma la pubblicazione non li rende ancora accessibili agli studenti. Il collegamento al frontend studenti è ancora da completare.</div>
 
-      <section id="tab-create" class="panel tab-content hidden">
-        <h2>Crea un nuovo quiz</h2>
-        <form id="createQuizForm">
-          <div class="grid">
-            <div class="field"><label for="quizTitle">Titolo del quiz *</label><input id="quizTitle" maxlength="160" required placeholder="Es. Frazioni e numeri razionali"></div>
-            <div class="field"><label for="quizClass">Classe *</label><input id="quizClass" maxlength="80" required placeholder="Es. 2ª VEIC"></div>
+        <section id="page-overview" class="section active">
+          <div class="page-head"><div><div class="eyebrow">Dashboard</div><h1>Panoramica</h1><p>Una visione d'insieme delle attività e dei risultati dei tuoi quiz.</p></div><div class="page-actions"><button class="btn-secondary" data-go="results" type="button">Vedi risultati</button><button data-go="create" type="button">＋ Crea nuovo quiz</button></div></div>
+          <div class="kpi-grid">
+            <article class="kpi" style="--glow:#7896ff"><div class="kpi-top">Quiz creati <span class="kpi-icon">▤</span></div><div id="kpiQuizzes" class="kpi-value">—</div><div id="kpiQuizFoot" class="kpi-foot">Bozze e pubblicati</div></article>
+            <article class="kpi" style="--glow:#54c9e8"><div class="kpi-top">Tentativi registrati <span class="kpi-icon">↗</span></div><div id="kpiAttempts" class="kpi-value">—</div><div class="kpi-foot">Consegne complessive</div></article>
+            <article class="kpi" style="--glow:#42d39a"><div class="kpi-top">Media risultati <span class="kpi-icon">％</span></div><div id="kpiAverage" class="kpi-value">—</div><div class="kpi-foot">Percentuale media dei tentativi</div></article>
+            <article class="kpi" style="--glow:#f3bd65"><div class="kpi-top">Studenti <span class="kpi-icon">♙</span></div><div id="kpiStudents" class="kpi-value">—</div><div class="kpi-foot">Nominativi distinti nei risultati</div></article>
           </div>
-          <div class="field"><label for="quizDescription">Descrizione</label><textarea id="quizDescription" maxlength="1000" placeholder="Obiettivi, argomenti o indicazioni per gli studenti"></textarea></div>
-          <button type="submit" id="createQuizBtn">＋ &nbsp;Crea quiz in bozza</button>
-        </form>
-        <div id="createStatus" class="status" role="status"></div>
-      </section>
-
-      <section id="tab-questions" class="panel tab-content hidden">
-        <div class="section-title"><div><h2 id="questionQuizTitle">Gestione domande</h2><p id="questionQuizMeta" class="muted small"></p></div><button id="backToQuizzes" class="secondary" type="button">Torna ai quiz</button></div>
-        <div class="grid">
-          <div>
-            <h3 class="small">Aggiungi domanda a risposta multipla</h3>
-            <form id="questionForm">
-              <div class="field"><label for="questionText">Testo della domanda *</label><textarea id="questionText" maxlength="1000" required></textarea></div>
-              <div class="field"><label>Opzioni di risposta *</label><div id="optionsContainer"></div><button id="addOption" class="secondary" type="button">+ Aggiungi opzione</button></div>
-              <div class="field"><label for="correctOption">Risposta corretta</label><select id="correctOption"></select></div>
-              <div class="field"><label for="explanation">Spiegazione (facoltativa)</label><textarea id="explanation" maxlength="1000"></textarea></div>
-              <button type="submit" id="saveQuestionBtn">Salva domanda &nbsp;→</button>
-            </form>
-            <div id="questionStatus" class="status" role="status"></div>
+          <div class="dashboard-grid">
+            <article class="panel panel-pad"><div class="panel-head"><div><h2>Andamento dei risultati</h2><p>Media percentuale delle consegne nel tempo</p></div><span class="pill">Ultimi 30 giorni</span></div><div id="trendChart" class="chart-area"></div></article>
+            <article class="panel panel-pad"><div class="panel-head"><div><h2>Distribuzione risultati</h2><p>Fasce di punteggio percentuale</p></div></div><div id="distribution" class="distribution"></div></article>
           </div>
-          <div><h3 class="small">Domande già inserite</h3><div id="questionList"><div class="empty">Seleziona un quiz.</div></div></div>
-        </div>
-      </section>
+          <div class="dashboard-grid">
+            <article class="panel panel-pad"><div class="panel-head"><div><h2>Attività recente</h2><p>Ultime consegne registrate</p></div><button class="btn-quiet" data-go="results" type="button">Tutti i risultati →</button></div><div id="recentResults" class="recent-list"></div></article>
+            <article class="panel panel-pad"><div class="panel-head"><div><h2>Quiz per stato</h2><p>Situazione dei quiz nel database</p></div><button class="btn-quiet" data-go="quizzes" type="button">Gestisci →</button></div><div id="quizStatusSummary" class="distribution"></div></article>
+          </div>
+        </section>
 
-      <section id="tab-results" class="panel tab-content hidden">
-        <div class="section-title"><div><h2>Risultati studenti</h2><p class="muted small">Risultati registrati nell'archivio D1.</p></div><button id="refreshResults" class="secondary" type="button">↻ &nbsp;Aggiorna risultati</button></div>
-        <div class="table-wrap"><table><thead><tr><th>Studente</th><th>Quiz</th><th>Classe</th><th>Punteggio</th><th>Percentuale</th><th>Consegna</th></tr></thead><tbody id="resultsBody"><tr><td colspan="6" class="muted">Caricamento…</td></tr></tbody></table></div>
-        <p class="footer-note">I risultati storici senza quiz_id possono non avere un titolo quiz associato.</p>
-      </section>
-      <p id="globalStatus" class="status" role="status"></p>
-    </section>
-  </main>
+        <section id="page-quizzes" class="section">
+          <div class="page-head"><div><div class="eyebrow">Contenuti</div><h1>I miei quiz</h1><p>Gestisci quiz, domande e stato di pubblicazione.</p></div><div class="page-actions"><button id="refreshQuizzes" class="btn-secondary" type="button">↻ Aggiorna elenco</button><button data-go="create" type="button">＋ Nuovo quiz</button></div></div>
+          <div class="toolbar"><div class="toolbar-left"><input id="quizSearch" class="control search" type="search" placeholder="Cerca per titolo o classe…"><select id="quizClassFilter" class="control"><option value="">Tutte le classi</option></select></div><div class="toolbar-right"><select id="quizStateFilter" class="control"><option value="">Tutti gli stati</option><option value="bozza">Bozza</option><option value="pubblicato">Pubblicato</option><option value="archiviato">Archiviato</option></select></div></div>
+          <div id="quizList" class="quiz-grid"><div class="empty">Caricamento quiz…</div></div>
+        </section>
+
+        <section id="page-create" class="section">
+          <div class="page-head"><div><div class="eyebrow">Contenuti</div><h1>Crea un nuovo quiz</h1><p>Definisci titolo, classe e descrizione. Il quiz verrà creato in bozza.</p></div></div>
+          <div class="panel panel-pad" style="max-width:850px"><form id="createQuizForm"><div class="form-grid"><div class="field"><label for="quizTitle">Titolo del quiz *</label><input id="quizTitle" maxlength="160" required placeholder="Es. Frazioni e numeri razionali"></div><div class="field"><label for="quizClass">Classe *</label><input id="quizClass" maxlength="80" required placeholder="Es. 2ª VEIC"></div></div><div class="field"><label for="quizDescription">Descrizione</label><textarea id="quizDescription" maxlength="1000" placeholder="Argomenti, obiettivi o indicazioni per gli studenti"></textarea></div><button id="createQuizBtn" type="submit">Crea quiz in bozza →</button><div id="createStatus" class="status" role="status"></div></form></div>
+        </section>
+
+        <section id="page-questions" class="section">
+          <div class="page-head"><div><div class="eyebrow">Editor quiz</div><h1 id="questionQuizTitle">Gestione domande</h1><p id="questionQuizMeta">Aggiungi e consulta le domande a risposta multipla.</p></div><div class="page-actions"><button id="backToQuizzes" class="btn-secondary" type="button">← Torna ai quiz</button></div></div>
+          <div class="question-layout"><article class="panel panel-pad"><div class="panel-head"><div><h2>Nuova domanda</h2><p>Risposta multipla · da 2 a 6 opzioni</p></div></div><form id="questionForm"><div class="field"><label for="questionText">Testo della domanda *</label><textarea id="questionText" maxlength="1000" required placeholder="Scrivi la domanda…"></textarea></div><div class="field"><label>Opzioni di risposta *</label><div id="optionsContainer"></div><button id="addOption" class="btn-secondary" type="button">＋ Aggiungi opzione</button></div><div class="field"><label for="correctOption">Risposta corretta</label><select id="correctOption" class="control"></select></div><div class="field"><label for="explanation">Spiegazione (facoltativa)</label><textarea id="explanation" maxlength="1000" placeholder="Spiega il procedimento o la risposta corretta…"></textarea></div><button id="saveQuestionBtn" type="submit">Salva domanda →</button><div id="questionStatus" class="status" role="status"></div></form></article><article class="panel panel-pad"><div class="panel-head"><div><h2>Domande inserite</h2><p>Elenco delle domande già salvate nel quiz</p></div></div><div id="questionList"><div class="empty">Seleziona un quiz.</div></div></article></div>
+        </section>
+
+        <section id="page-classes" class="section">
+          <div class="page-head"><div><div class="eyebrow">Analisi didattica</div><h1>Classi</h1><p>Riepilogo dei risultati per classe, ricavata dai quiz associati alle consegne.</p></div></div>
+          <div id="classesTable" class="panel panel-pad"><div class="empty">Caricamento…</div></div>
+          <p class="muted-note">Le classi non sono ancora gestite come anagrafiche autonome: vengono ricavate dai quiz collegati ai risultati. Le consegne storiche senza quiz associato non possono essere attribuite a una classe.</p>
+        </section>
+
+        <section id="page-analytics" class="section">
+          <div class="page-head"><div><div class="eyebrow">Analisi didattica</div><h1>Statistiche</h1><p>Analizza i risultati complessivi, per classe e per quiz.</p></div><div class="page-actions"><button id="exportAnalytics" class="btn-secondary" type="button">↓ Esporta CSV</button></div></div>
+          <div class="filter-row"><select id="analyticsClass" class="control"><option value="">Tutte le classi</option></select><select id="analyticsQuiz" class="control"><option value="">Tutti i quiz</option></select><select id="analyticsPeriod" class="control"><option value="all">Tutto il periodo</option><option value="30">Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option><option value="365">Ultimi 12 mesi</option></select></div>
+          <div class="kpi-grid"><article class="kpi"><div class="kpi-top">Tentativi filtrati</div><div id="analyticsAttempts" class="kpi-value">—</div><div class="kpi-foot">Consegne nel filtro selezionato</div></article><article class="kpi"><div class="kpi-top">Media percentuale</div><div id="analyticsAverage" class="kpi-value">—</div><div class="kpi-foot">Media dei punteggi</div></article><article class="kpi"><div class="kpi-top">Mediana</div><div id="analyticsMedian" class="kpi-value">—</div><div class="kpi-foot">Valore centrale dei risultati</div></article><article class="kpi"><div class="kpi-top">Esiti ≥ 60%</div><div id="analyticsPass" class="kpi-value">—</div><div class="kpi-foot">Quota dei tentativi almeno sufficienti</div></article></div>
+          <div class="dashboard-grid"><article class="panel panel-pad"><div class="panel-head"><div><h2>Distribuzione dei punteggi</h2><p>Risultati per fascia percentuale</p></div></div><div id="analyticsDistribution" class="distribution"></div></article><article class="panel panel-pad"><div class="panel-head"><div><h2>Confronto per quiz</h2><p>Media percentuale per quiz</p></div></div><div id="quizComparison" class="distribution"></div></article></div>
+          <p class="muted-note">Le statistiche sono calcolate nel browser a partire dai record restituiti da GET /dashboard. Non sono disponibili le risposte date alle singole domande: non è quindi possibile calcolare gli errori più frequenti.</p>
+        </section>
+
+        <section id="page-students" class="section">
+          <div class="page-head"><div><div class="eyebrow">Analisi didattica</div><h1>Studenti</h1><p>Riepilogo per nominativo presente nell'archivio dei risultati.</p></div><button id="exportStudents" class="btn-secondary" type="button">↓ Esporta CSV</button></div>
+          <div class="toolbar"><div class="toolbar-left"><input id="studentSearch" class="control search" type="search" placeholder="Cerca uno studente…"></div></div>
+          <div id="studentsTable" class="panel panel-pad"><div class="empty">Caricamento…</div></div>
+          <p class="muted-note">Non esiste ancora un'anagrafica studenti con account: questa pagina raggruppa i risultati per nome. Nomi digitati in modo diverso saranno considerati studenti distinti.</p>
+        </section>
+
+        <section id="page-results" class="section">
+          <div class="page-head"><div><div class="eyebrow">Archivio</div><h1>Risultati studenti</h1><p>Consulta, filtra ed esporta le consegne registrate.</p></div><button id="exportResults" class="btn-secondary" type="button">↓ Esporta CSV</button></div>
+          <div class="toolbar"><div class="toolbar-left"><input id="resultSearch" class="control search" type="search" placeholder="Cerca studente o quiz…"><select id="resultClassFilter" class="control"><option value="">Tutte le classi</option></select><select id="resultQuizFilter" class="control"><option value="">Tutti i quiz</option></select></div><div class="toolbar-right"><select id="resultPeriod" class="control"><option value="all">Tutto il periodo</option><option value="30">Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option><option value="365">Ultimi 12 mesi</option></select></div></div>
+          <div id="resultsTable" class="panel panel-pad"><div class="empty">Caricamento risultati…</div></div>
+          <p class="muted-note">I risultati storici senza quiz_id sono mostrati come “Quiz storico / non associato”.</p>
+        </section>
+
+        <div id="globalStatus" class="status" role="status"></div>
+        <div class="footer">Quiz Matematica · Area docente · Dati forniti dal database Cloudflare D1</div>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
 
   <script>
-    (() => {
-      "use strict";
-      const API = "https://quiz-api.basketnotes.workers.dev";
-      const TOKEN_KEY = "quiz_docente_token";
-      let token = sessionStorage.getItem(TOKEN_KEY) || "";
-      let selectedQuiz = null;
-      let quizzesCache = [];
-      const $ = id => document.getElementById(id);
-      const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-      function status(id, message, ok=false){ const el=$(id); el.textContent=message; el.classList.toggle("ok",ok); }
-      async function api(path, options={}) {
-        const headers = { ...(options.headers || {}) };
-        if (options.body !== undefined) headers["Content-Type"] = "application/json";
-        if (token) headers.Authorization = `Bearer ${token}`;
-        const response = await fetch(API + path, { ...options, headers });
-        const raw = await response.text();
-        let data = {};
-        try { data = raw ? JSON.parse(raw) : {}; } catch { data = { error: raw || "Risposta non valida" }; }
-        if (response.status === 401) { logout(false); throw new Error(data.error || "Sessione scaduta. Accedi di nuovo."); }
-        if (!response.ok) throw new Error(data.error || `Errore HTTP ${response.status}`);
-        return data;
-      }
-      function showApp(){ $("loginPanel").classList.add("hidden"); $("appPanel").classList.remove("hidden"); $("logoutBtn").classList.remove("hidden"); }
-      function showLogin(){ $("loginPanel").classList.remove("hidden"); $("appPanel").classList.add("hidden"); $("logoutBtn").classList.add("hidden"); }
-      function logout(showMessage=true){ token=""; sessionStorage.removeItem(TOKEN_KEY); showLogin(); if(showMessage) status("loginStatus","Sessione terminata."); }
-      async function loadQuizzes(){
-        const list=$("quizList"); list.innerHTML='<div class="empty">Caricamento…</div>';
-        try {
-          quizzesCache = await api("/quiz");
-          if (!Array.isArray(quizzesCache) || !quizzesCache.length){ list.innerHTML='<div class="empty">Non hai ancora creato quiz. Vai su “Crea quiz” per iniziare.</div>'; return; }
-          list.innerHTML = quizzesCache.map(q => `<article class="quiz"><div class="quiz-head"><div><h3>${esc(q.titolo)}</h3><div class="muted small">${esc(q.classe)} · ${Number(q.numero_domande)||0} domande</div><div class="muted small">ID: ${esc(q.id)}</div></div><span class="pill ${q.stato === "pubblicato" ? "live" : ""}">${esc(q.stato || "bozza")}</span></div><div class="quiz-actions"><button data-action="questions" data-id="${esc(q.id)}" type="button">Gestisci domande</button><button class="secondary" data-action="publish" data-id="${esc(q.id)}" data-state="${q.stato === "pubblicato" ? "bozza" : "pubblicato"}" type="button">${q.stato === "pubblicato" ? "Rimetti in bozza" : "Segna pubblicato"}</button></div></article>`).join("");
-        } catch(e){ list.innerHTML=`<div class="empty">${esc(e.message)}</div>`; }
-      }
-      async function openQuestions(id){
-        selectedQuiz = quizzesCache.find(q => q.id === id) || {id};
-        $("questionQuizTitle").textContent = selectedQuiz.titolo || "Gestione domande";
-        $("questionQuizMeta").textContent = `${selectedQuiz.classe || ""} · ID ${id}`;
-        switchTab("questions"); await loadQuestions();
-      }
-      async function loadQuestions(){
-        const box=$("questionList"); box.innerHTML='<div class="empty">Caricamento…</div>';
-        try {
-          const questions=await api(`/quiz/${encodeURIComponent(selectedQuiz.id)}/questions`);
-          if(!questions.length){box.innerHTML='<div class="empty">Nessuna domanda inserita.</div>';return;}
-          box.innerHTML=questions.map((q,i)=>`<article class="question-card"><strong>${i+1}. ${esc(q.testo)}</strong><ol>${(q.opzioni||[]).map((o,j)=>`<li>${esc(o)} ${j===q.rispostaCorretta?"<span class='pill live'>Corretta</span>":""}</li>`).join("")}</ol>${q.spiegazione?`<p class="muted small">${esc(q.spiegazione)}</p>`:""}</article>`).join("");
-        } catch(e){box.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}
-      }
-      function renderOptionInputs(values=["","","",""]){
-        const container=$("optionsContainer"); container.innerHTML=values.map((v,i)=>`<div class="option-line"><input type="text" maxlength="300" aria-label="Opzione ${i+1}" placeholder="Opzione ${i+1}" value="${esc(v)}"><button class="danger" data-remove-option="${i}" type="button" aria-label="Rimuovi opzione ${i+1}">×</button></div>`).join(""); updateCorrectOptions();
-      }
-      function optionValues(){return [...$("optionsContainer").querySelectorAll('input[type="text"]')].map(i=>i.value.trim());}
-      function updateCorrectOptions(){
-        const values=optionValues(); const select=$("correctOption"); const previous=Number(select.value||0);
-        select.innerHTML=values.map((v,i)=>`<option value="${i}">Opzione ${i+1}${v?": "+esc(v):""}</option>`).join("");
-        select.value=String(Math.min(previous,Math.max(0,values.length-1)));
-      }
-      async function loadResults(){
-        const body=$("resultsBody"); body.innerHTML='<tr><td colspan="6" class="muted">Caricamento…</td></tr>';
-        try{
-          const rows=await api("/dashboard");
-          if(!rows.length){body.innerHTML='<tr><td colspan="6" class="muted">Nessun risultato registrato.</td></tr>';return;}
-          body.innerHTML=rows.map(r=>`<tr><td>${esc(r.nome)}</td><td>${esc(r.quiz_titolo || "Quiz storico / non associato")}</td><td>${esc(r.quiz_classe || "—")}</td><td>${esc(r.punteggio)} / ${esc(r.totale)}</td><td>${esc(r.percentuale)}%</td><td>${esc(r.data_consegna ? new Date(r.data_consegna).toLocaleString("it-IT") : "—")}</td></tr>`).join("");
-        }catch(e){body.innerHTML=`<tr><td colspan="6">${esc(e.message)}</td></tr>`;}
-      }
-      function switchTab(name){
-        document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
-        document.querySelectorAll(".tab-content").forEach(s=>s.classList.toggle("hidden",s.id!==`tab-${name}`));
-      }
-      $("loginForm").addEventListener("submit",async e=>{
-        e.preventDefault(); status("loginStatus","Accesso in corso…"); $("loginBtn").disabled=true;
-        try{const result=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("password").value})});const data=await result.json();if(!result.ok)throw new Error(data.error||"Accesso non riuscito");token=data.token;sessionStorage.setItem(TOKEN_KEY,token);$("password").value="";showApp();status("globalStatus","Accesso effettuato.",true);await loadQuizzes();}
-        catch(err){status("loginStatus",err.message);}finally{$("loginBtn").disabled=false;}
-      });
-      $("logoutBtn").addEventListener("click",()=>logout());
-      document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",async()=>{switchTab(b.dataset.tab);if(b.dataset.tab==="quizzes")await loadQuizzes();if(b.dataset.tab==="results")await loadResults();}));
-      $("refreshQuizzes").addEventListener("click",loadQuizzes);
-      $("refreshResults").addEventListener("click",loadResults);
-      $("backToQuizzes").addEventListener("click",()=>{switchTab("quizzes");loadQuizzes();});
-      $("createQuizForm").addEventListener("submit",async e=>{
-        e.preventDefault(); status("createStatus","Salvataggio in corso…"); $("createQuizBtn").disabled=true;
-        try{const result=await api("/quiz",{method:"POST",body:JSON.stringify({titolo:$("quizTitle").value,classe:$("quizClass").value,descrizione:$("quizDescription").value})});status("createStatus",`Quiz creato: ${result.id} (bozza).`,true);$("createQuizForm").reset();await loadQuizzes();}
-        catch(err){status("createStatus",err.message);}finally{$("createQuizBtn").disabled=false;}
-      });
-      $("quizList").addEventListener("click",async e=>{
-        const button=e.target.closest("button[data-action]");if(!button)return;
-        if(button.dataset.action==="questions"){await openQuestions(button.dataset.id);return;}
-        if(button.dataset.action==="publish"){
-          const state=button.dataset.state;
-          if(state==="pubblicato"&&!confirm("Segnare questo quiz come pubblicato? La pagina studenti non è ancora collegata."))return;
-          try{await api(`/quiz/${encodeURIComponent(button.dataset.id)}`,{method:"PATCH",body:JSON.stringify({stato:state})});await loadQuizzes();}
-          catch(err){status("globalStatus",err.message);}
-        }
-      });
-      $("optionsContainer").addEventListener("input",updateCorrectOptions);
-      $("optionsContainer").addEventListener("click",e=>{const b=e.target.closest("button[data-remove-option]");if(!b)return;const values=optionValues();if(values.length<=2){status("questionStatus","Servono almeno due opzioni.");return;}values.splice(Number(b.dataset.removeOption),1);renderOptionInputs(values);});
-      $("addOption").addEventListener("click",()=>{const values=optionValues();if(values.length>=6){status("questionStatus","Puoi inserire al massimo 6 opzioni.");return;}values.push("");renderOptionInputs(values);});
-      $("questionForm").addEventListener("submit",async e=>{
-        e.preventDefault();if(!selectedQuiz)return;const options=optionValues();
-        if(options.length<2||options.some(v=>!v)){status("questionStatus","Inserisci almeno due opzioni e completa tutti i campi.");return;}
-        status("questionStatus","Salvataggio domanda…");$("saveQuestionBtn").disabled=true;
-        try{await api(`/quiz/${encodeURIComponent(selectedQuiz.id)}/questions`,{method:"POST",body:JSON.stringify({testo:$("questionText").value,opzioni:options,rispostaCorretta:Number($("correctOption").value),spiegazione:$("explanation").value})});status("questionStatus","Domanda salvata.",true);$("questionForm").reset();renderOptionInputs(["","","",""]);await loadQuestions();await loadQuizzes();}
-        catch(err){status("questionStatus",err.message);}finally{$("saveQuestionBtn").disabled=false;}
-      });
-      renderOptionInputs(["","","",""]);
-      if(token){showApp();loadQuizzes().catch(()=>{});}else showLogin();
-    })();
+  (() => {
+    "use strict";
+    const API = "https://quiz-api.basketnotes.workers.dev";
+    const TOKEN_KEY = "quiz_docente_token";
+    let token = sessionStorage.getItem(TOKEN_KEY) || "";
+    let quizzes = [];
+    let results = [];
+    let selectedQuiz = null;
+    let toastTimer;
+    const $ = id => document.getElementById(id);
+    const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const fmtDate = value => { if(!value) return "—"; const d = new Date(value); return Number.isNaN(d.getTime()) ? esc(value) : d.toLocaleString("it-IT",{dateStyle:"short",timeStyle:"short"}); };
+    const pct = value => `${Number.isFinite(Number(value)) ? Number(value).toFixed(1).replace(".",",") : "0,0"}%`;
+    const average = arr => arr.length ? arr.reduce((s,x)=>s+Number(x.percentuale||0),0)/arr.length : 0;
+    const unique = arr => [...new Set(arr.filter(Boolean))];
+    function toast(message,error=false){const el=$("toast");el.textContent=message;el.classList.toggle("error",error);el.classList.remove("hidden");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add("hidden"),3800);}
+    function status(id,message,ok=false){const el=$(id);if(!el)return;el.textContent=message;el.classList.toggle("ok",ok);}
+    async function api(path,options={}){
+      const headers={...(options.headers||{})};if(options.body!==undefined)headers["Content-Type"]="application/json";if(token)headers.Authorization=`Bearer ${token}`;
+      const response=await fetch(API+path,{...options,headers});const raw=await response.text();let data={};try{data=raw?JSON.parse(raw):{};}catch{data={error:raw||"Risposta non valida"};}
+      if(response.status===401){logout(false);throw new Error(data.error||"Sessione scaduta. Accedi di nuovo.");}if(!response.ok)throw new Error(data.error||`Errore HTTP ${response.status}`);return data;
+    }
+    function showApp(){ $("loginView").classList.add("hidden");$("appView").classList.remove("hidden"); }
+    function showLogin(){ $("loginView").classList.remove("hidden");$("appView").classList.add("hidden"); }
+    function logout(message=true){token="";sessionStorage.removeItem(TOKEN_KEY);showLogin();if(message)status("loginStatus","Sessione terminata.");}
+    function go(page){document.querySelectorAll(".section").forEach(s=>s.classList.toggle("active",s.id===`page-${page}`));document.querySelectorAll(".nav button[data-page]").forEach(b=>b.classList.toggle("active",b.dataset.page===page));const labels={overview:"Panoramica",quizzes:"I miei quiz",create:"Crea quiz",classes:"Classi",analytics:"Statistiche",students:"Studenti",results:"Risultati",questions:"Gestione domande"};$("breadcrumbCurrent").textContent=labels[page]||"Dashboard";$("sidebar").classList.remove("open");if(page==="quizzes")renderQuizzes();if(page==="classes")renderClasses();if(page==="analytics")renderAnalytics();if(page==="students")renderStudents();if(page==="results")renderResults();}
+    async function loadAll(){
+      try{const [q,r]=await Promise.all([api("/quiz"),api("/dashboard")]);quizzes=Array.isArray(q)?q:[];results=Array.isArray(r)?r:[];refreshFilterOptions();renderOverview();renderQuizzes();renderClasses();renderAnalytics();renderStudents();renderResults();status("globalStatus","Dati aggiornati.",true);}
+      catch(e){status("globalStatus",e.message);toast(e.message,true);throw e;}
+    }
+    function refreshFilterOptions(){
+      const classes=unique([...quizzes.map(q=>q.classe),...results.map(r=>r.quiz_classe)]).sort((a,b)=>a.localeCompare(b,"it"));
+      const quizOptions=quizzes.map(q=>({id:q.id,label:q.titolo}));
+      ["quizClassFilter","analyticsClass","resultClassFilter"].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Tutte le classi</option>'+classes.map(c=>`<option value="${esc(c)}">${esc(c)}</option>`).join("");el.value=old;});
+      ["analyticsQuiz","resultQuizFilter"].forEach(id=>{const el=$(id);if(!el)return;const old=el.value;el.innerHTML='<option value="">Tutti i quiz</option>'+quizOptions.map(q=>`<option value="${esc(q.id)}">${esc(q.label)}</option>`).join("");el.value=old;});
+    }
+    function renderOverview(){
+      const students=unique(results.map(r=>String(r.nome||"").trim().toLocaleLowerCase("it")));
+      $("kpiQuizzes").textContent=quizzes.length;$("kpiQuizFoot").textContent=`${quizzes.filter(q=>q.stato==="pubblicato").length} pubblicati · ${quizzes.filter(q=>q.stato==="bozza").length} bozze`;
+      $("kpiAttempts").textContent=results.length;$("kpiAverage").textContent=results.length?pct(average(results)):"—";$("kpiStudents").textContent=students.length;
+      renderTrend();renderDistribution("distribution",results);renderRecent();renderQuizStatus();
+    }
+    function renderTrend(){
+      const host=$("trendChart");const now=new Date();const days=[];for(let i=13;i>=0;i--){const d=new Date(now);d.setDate(now.getDate()-i);d.setHours(0,0,0,0);days.push(d);}
+      const points=days.map(d=>{const next=new Date(d);next.setDate(next.getDate()+1);const rows=results.filter(r=>{const t=new Date(r.data_consegna);return !Number.isNaN(t.getTime())&&t>=d&&t<next;});return rows.length?average(rows):null;});
+      const valid=points.some(x=>x!==null);if(!valid){host.innerHTML='<div class="empty-chart">Non ci sono ancora consegne sufficienti per mostrare un andamento.</div>';return;}
+      const vals=points.map(x=>x===null?null:x);let last=null;const smooth=vals.map(x=>{if(x!==null)last=x;return x===null?last:x;});const W=700,H=220,L=34,R=12,T=14,B=30;const coords=smooth.map((v,i)=>v===null?null:[L+i*(W-L-R)/(smooth.length-1),T+(100-v)*(H-T-B)/100]);const path=coords.map((p,i)=>p?`${i===0||!coords[i-1]?"M":"L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`:"").join(" ");const first=coords.find(Boolean),lastPoint=[...coords].reverse().find(Boolean);const area=first&&lastPoint?`${path} L${lastPoint[0]},${H-B} L${first[0]},${H-B} Z`:"";
+      host.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Andamento percentuale dei risultati"> <defs><linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#82a0ff"/><stop offset="100%" stop-color="#82a0ff" stop-opacity="0"/></linearGradient></defs>${[0,25,50,75,100].map(v=>{const y=T+(100-v)*(H-T-B)/100;return `<line class="chart-grid" x1="${L}" y1="${y}" x2="${W-R}" y2="${y}"/><text class="chart-label" x="2" y="${y+3}">${v}%</text>`}).join("")}<path class="chart-fill" d="${area}"/><path class="chart-line" d="${path}"/>${coords.map((p,i)=>p&&points[i]!==null?`<circle class="chart-point" cx="${p[0]}" cy="${p[1]}" r="4"><title>${days[i].toLocaleDateString("it-IT")}: ${pct(points[i])}</title></circle>`:"").join("")}${days.filter((d,i)=>i%3===0||i===13).map(d=>{const i=days.indexOf(d),x=L+i*(W-L-R)/(days.length-1);return `<text class="chart-label" x="${x}" y="${H-7}" text-anchor="middle">${d.toLocaleDateString("it-IT",{day:"2-digit",month:"2-digit"})}</text>`}).join("")}</svg>`;
+    }
+    function renderDistribution(id,rows){const host=$(id);const bands=[{label:"0–49%",min:0,max:49},{label:"50–59%",min:50,max:59},{label:"60–69%",min:60,max:69},{label:"70–79%",min:70,max:79},{label:"80–89%",min:80,max:89},{label:"90–100%",min:90,max:100}];if(!rows.length){host.innerHTML='<div class="empty">Nessun dato disponibile.</div>';return;}host.innerHTML=bands.map(b=>{const n=rows.filter(r=>Number(r.percentuale)>=b.min&&Number(r.percentuale)<=b.max).length;const width=rows.length?n/rows.length*100:0;return `<div class="dist-row"><span>${b.label}</span><div class="dist-track"><div class="dist-fill" style="width:${width}%"></div></div><strong>${n}</strong></div>`}).join("");}
+    function renderRecent(){const host=$("recentResults");const rows=[...results].sort((a,b)=>new Date(b.data_consegna)-new Date(a.data_consegna)).slice(0,5);if(!rows.length){host.innerHTML='<div class="empty">Nessuna consegna registrata.</div>';return;}host.innerHTML=rows.map(r=>`<div class="recent-item"><div><div class="recent-name">${esc(r.nome)}</div><div class="recent-meta">${esc(r.quiz_titolo||"Quiz storico / non associato")} · ${fmtDate(r.data_consegna)}</div></div><div class="score">${esc(r.percentuale)}%</div></div>`).join("");}
+    function renderQuizStatus(){const host=$("quizStatusSummary");const states=[{key:"pubblicato",label:"Pubblicati",cls:"live"},{key:"bozza",label:"Bozze",cls:"draft"},{key:"archiviato",label:"Archiviati",cls:"archived"}];if(!quizzes.length){host.innerHTML='<div class="empty">Nessun quiz creato.</div>';return;}host.innerHTML=states.map(s=>{const n=quizzes.filter(q=>(q.stato||"bozza")===s.key).length;return `<div class="dist-row"><span>${s.label}</span><div class="dist-track"><div class="dist-fill" style="width:${quizzes.length?n/quizzes.length*100:0}%"></div></div><strong>${n}</strong></div>`}).join("");}
+    function statePill(state){const s=state||"bozza";const cls=s==="pubblicato"?"live":s==="archiviato"?"archived":"draft";return `<span class="pill ${cls}">${esc(s)}</span>`;}
+    function renderQuizzes(){const host=$("quizList");const query=($("quizSearch")?.value||"").trim().toLocaleLowerCase("it");const cl=$("quizClassFilter")?.value||"";const st=$("quizStateFilter")?.value||"";const rows=quizzes.filter(q=>(!query||`${q.titolo} ${q.classe}`.toLocaleLowerCase("it").includes(query))&&(!cl||q.classe===cl)&&(!st||(q.stato||"bozza")===st));if(!rows.length){host.innerHTML='<div class="empty">Nessun quiz corrisponde ai filtri selezionati.</div>';return;}host.innerHTML=rows.map(q=>{const attempts=results.filter(r=>r.quiz_id===q.id);const avg=attempts.length?pct(average(attempts)):"—";const next=q.stato==="pubblicato"?"bozza":q.stato==="archiviato"?"bozza":"pubblicato";return `<article class="quiz-card"><div class="quiz-card-top"><div><h3>${esc(q.titolo)}</h3><div class="quiz-meta">${esc(q.classe)}<br>${esc(q.descrizione||"Nessuna descrizione")}</div></div>${statePill(q.stato)}</div><div class="quiz-stats"><div class="quiz-stat"><strong>${Number(q.numero_domande)||0}</strong>Domande</div><div class="quiz-stat"><strong>${attempts.length}</strong>Tentativi</div><div class="quiz-stat"><strong>${avg}</strong>Media</div></div><div class="quiz-actions"><button data-action="questions" data-id="${esc(q.id)}" type="button">Gestisci domande</button><button class="btn-secondary" data-action="state" data-id="${esc(q.id)}" data-state="${next}" type="button">${next==="pubblicato"?"Pubblica":q.stato==="archiviato"?"Ripristina":"Rimetti in bozza"}</button>${q.stato!=="archiviato"?`<button class="btn-quiet" data-action="archive" data-id="${esc(q.id)}" type="button">Archivia</button>`:""}</div></article>`}).join("");}
+    async function openQuestions(id){selectedQuiz=quizzes.find(q=>q.id===id)||{id};$("questionQuizTitle").textContent=selectedQuiz.titolo||"Gestione domande";$("questionQuizMeta").textContent=`${selectedQuiz.classe||""} · ${Number(selectedQuiz.numero_domande)||0} domande · ID ${id}`;go("questions");await loadQuestions();}
+    async function loadQuestions(){const host=$("questionList");host.innerHTML='<div class="empty">Caricamento domande…</div>';try{const rows=await api(`/quiz/${encodeURIComponent(selectedQuiz.id)}/questions`);if(!rows.length){host.innerHTML='<div class="empty">Questo quiz non contiene ancora domande.</div>';return;}host.innerHTML=rows.map((q,i)=>`<article class="question-card"><strong>${i+1}. ${esc(q.testo)}</strong><ol>${(q.opzioni||[]).map((o,j)=>`<li>${esc(o)} ${j===q.rispostaCorretta?'<span class="correct">✓ CORRETTA</span>':''}</li>`).join("")}</ol>${q.spiegazione?`<div class="muted">${esc(q.spiegazione)}</div>`:""}</article>`).join("");}catch(e){host.innerHTML=`<div class="empty">${esc(e.message)}</div>`;}}
+    function optionValues(){return [...$("optionsContainer").querySelectorAll('input[type="text"]')].map(i=>i.value.trim());}
+    function updateCorrectOptions(){const values=optionValues(),sel=$("correctOption"),prev=Number(sel.value||0);sel.innerHTML=values.map((v,i)=>`<option value="${i}">Opzione ${i+1}${v?": "+esc(v):""}</option>`).join("");sel.value=String(Math.min(prev,Math.max(0,values.length-1)));}
+    function renderOptionInputs(values=["","","",""]){$("optionsContainer").innerHTML=values.map((v,i)=>`<div class="option-line"><input type="text" maxlength="300" aria-label="Opzione ${i+1}" placeholder="Opzione ${i+1}" value="${esc(v)}"><button class="btn-danger" data-remove-option="${i}" type="button" aria-label="Rimuovi opzione ${i+1}">×</button></div>`).join("");updateCorrectOptions();}
+    function getFilteredResults(prefix){let rows=[...results];if(prefix==="result"){const q=($("resultSearch").value||"").toLocaleLowerCase("it"),cl=$("resultClassFilter").value,quiz=$("resultQuizFilter").value,days=$("resultPeriod").value;if(q)rows=rows.filter(r=>`${r.nome} ${r.quiz_titolo||""}`.toLocaleLowerCase("it").includes(q));if(cl)rows=rows.filter(r=>r.quiz_classe===cl);if(quiz)rows=rows.filter(r=>r.quiz_id===quiz);if(days!=="all")rows=rows.filter(r=>{const d=new Date(r.data_consegna);return !Number.isNaN(d.getTime())&&Date.now()-d.getTime()<=Number(days)*86400000;});}return rows;}
+    function renderResults(){const rows=getFilteredResults("result");const host=$("resultsTable");if(!rows.length){host.innerHTML='<div class="empty">Nessun risultato corrisponde ai filtri.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Studente</th><th>Quiz</th><th>Classe</th><th>Punteggio</th><th>Percentuale</th><th>Consegna</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r.nome)}</strong></td><td>${esc(r.quiz_titolo||"Quiz storico / non associato")}</td><td>${esc(r.quiz_classe||"—")}</td><td>${esc(r.punteggio)} / ${esc(r.totale)}</td><td><strong>${esc(r.percentuale)}%</strong></td><td>${fmtDate(r.data_consegna)}</td></tr>`).join("")}</tbody></table></div><div class="metric-inline" style="padding:12px 2px 0">${rows.length} risultati visualizzati</div>`;}
+    function groupStudents(){const map=new Map();results.forEach(r=>{const key=String(r.nome||"Senza nome").trim().toLocaleLowerCase("it");if(!map.has(key))map.set(key,{nome:String(r.nome||"Senza nome").trim(),rows:[]});map.get(key).rows.push(r);});return [...map.values()].map(s=>({...s,media:average(s.rows),last:s.rows.map(r=>new Date(r.data_consegna)).filter(d=>!Number.isNaN(d.getTime())).sort((a,b)=>b-a)[0]||null})).sort((a,b)=>a.nome.localeCompare(b.nome,"it"));}
+    function renderStudents(){const query=($("studentSearch")?.value||"").trim().toLocaleLowerCase("it");const rows=groupStudents().filter(s=>!query||s.nome.toLocaleLowerCase("it").includes(query));const host=$("studentsTable");if(!rows.length){host.innerHTML='<div class="empty">Nessuno studente trovato.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Studente</th><th>Quiz svolti</th><th>Tentativi</th><th>Media</th><th>Ultima consegna</th></tr></thead><tbody>${rows.map(s=>`<tr><td><strong>${esc(s.nome)}</strong></td><td>${unique(s.rows.map(r=>r.quiz_id||r.quiz_titolo||"storico")).length}</td><td>${s.rows.length}</td><td><strong>${pct(s.media)}</strong></td><td>${s.last?s.last.toLocaleString("it-IT"):"—"}</td></tr>`).join("")}</tbody></table></div>`;}
+    function renderClasses(){const map=new Map();results.forEach(r=>{const cl=r.quiz_classe||"Non associata";if(!map.has(cl))map.set(cl,[]);map.get(cl).push(r);});const host=$("classesTable");const rows=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],"it"));if(!rows.length){host.innerHTML='<div class="empty">Non ci sono ancora risultati associati a classi.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Classe</th><th>Quiz associati</th><th>Tentativi</th><th>Studenti</th><th>Media risultati</th></tr></thead><tbody>${rows.map(([cl,rs])=>`<tr><td><strong>${esc(cl)}</strong></td><td>${unique(rs.map(r=>r.quiz_id)).length}</td><td>${rs.length}</td><td>${unique(rs.map(r=>String(r.nome||"").toLocaleLowerCase("it"))).length}</td><td><strong>${pct(average(rs))}</strong></td></tr>`).join("")}</tbody></table></div>`;}
+    function median(values){if(!values.length)return 0;const a=[...values].sort((x,y)=>x-y),m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
+    function renderAnalytics(){let rows=[...results];const cl=$("analyticsClass").value,quiz=$("analyticsQuiz").value,period=$("analyticsPeriod").value;if(cl)rows=rows.filter(r=>r.quiz_classe===cl);if(quiz)rows=rows.filter(r=>r.quiz_id===quiz);if(period!=="all")rows=rows.filter(r=>{const d=new Date(r.data_consegna);return !Number.isNaN(d.getTime())&&Date.now()-d.getTime()<=Number(period)*86400000;});const values=rows.map(r=>Number(r.percentuale)).filter(Number.isFinite);$("analyticsAttempts").textContent=rows.length;$("analyticsAverage").textContent=rows.length?pct(average(rows)):"—";$("analyticsMedian").textContent=values.length?pct(median(values)):"—";$("analyticsPass").textContent=rows.length?pct(rows.filter(r=>Number(r.percentuale)>=60).length/rows.length*100):"—";renderDistribution("analyticsDistribution",rows);const groups=new Map();rows.forEach(r=>{const name=r.quiz_titolo||"Quiz storico / non associato";if(!groups.has(name))groups.set(name,[]);groups.get(name).push(r);});const entries=[...groups.entries()].sort((a,b)=>average(b[1])-average(a[1]));const host=$("quizComparison");if(!entries.length){host.innerHTML='<div class="empty">Nessun dato disponibile.</div>';return;}host.innerHTML=entries.slice(0,8).map(([name,rs])=>`<div class="dist-row" style="grid-template-columns:minmax(80px,1.3fr) 1fr 45px"><span title="${esc(name)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span><div class="dist-track"><div class="dist-fill" style="width:${Math.max(0,Math.min(100,average(rs)))}%"></div></div><strong>${pct(average(rs))}</strong></div>`).join("");}
+    function csvCell(value){const s=String(value??"");return `"${s.replace(/"/g,'""')}"`;}
+    function downloadCSV(filename,headers,rows){const content="\uFEFF"+[headers,...rows].map(row=>row.map(csvCell).join(";")).join("\r\n");const blob=new Blob([content],{type:"text/csv;charset=utf-8;"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);}
+    function exportResults(){downloadCSV("quiz-matematica-risultati.csv",["Studente","Quiz","Classe","Punteggio","Totale","Percentuale","Data consegna"],getFilteredResults("result").map(r=>[r.nome,r.quiz_titolo||"Quiz storico / non associato",r.quiz_classe||"",r.punteggio,r.totale,r.percentuale,r.data_consegna]));}
+    function exportStudents(){downloadCSV("quiz-matematica-studenti.csv",["Studente","Quiz svolti","Tentativi","Media percentuale","Ultima consegna"],groupStudents().map(s=>[s.nome,unique(s.rows.map(r=>r.quiz_id||r.quiz_titolo||"storico")).length,s.rows.length,s.media,s.last?s.last.toISOString():""]));}
+    function exportAnalytics(){const cl=$("analyticsClass").value,quiz=$("analyticsQuiz").value,period=$("analyticsPeriod").value;let rows=[...results];if(cl)rows=rows.filter(r=>r.quiz_classe===cl);if(quiz)rows=rows.filter(r=>r.quiz_id===quiz);if(period!=="all")rows=rows.filter(r=>{const d=new Date(r.data_consegna);return !Number.isNaN(d.getTime())&&Date.now()-d.getTime()<=Number(period)*86400000;});downloadCSV("quiz-matematica-statistiche.csv",["Studente","Quiz","Classe","Punteggio","Totale","Percentuale","Data consegna"],rows.map(r=>[r.nome,r.quiz_titolo||"Quiz storico / non associato",r.quiz_classe||"",r.punteggio,r.totale,r.percentuale,r.data_consegna]));}
+
+    $("loginForm").addEventListener("submit",async e=>{e.preventDefault();status("loginStatus","Accesso in corso…");$("loginBtn").disabled=true;try{const response=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({password:$("password").value})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Accesso non riuscito");token=data.token;sessionStorage.setItem(TOKEN_KEY,token);$("password").value="";showApp();await loadAll();go("overview");}catch(e){status("loginStatus",e.message);}finally{$("loginBtn").disabled=false;}});
+    $("logoutBtn").addEventListener("click",()=>logout());
+    document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
+    document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
+    $("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+    $("topRefresh").addEventListener("click",async()=>{try{await loadAll();toast("Dati aggiornati.");}catch{}});
+    $("refreshQuizzes").addEventListener("click",async()=>{try{await loadAll();toast("Elenco aggiornato.");}catch{}});
+    ["quizSearch","quizClassFilter","quizStateFilter"].forEach(id=>$(id).addEventListener(id==="quizSearch"?"input":"change",renderQuizzes));
+    $("quizList").addEventListener("click",async e=>{const b=e.target.closest("button[data-action]");if(!b)return;const id=b.dataset.id,q=quizzes.find(x=>x.id===id);if(b.dataset.action==="questions"){await openQuestions(id);return;}let state=b.dataset.state;if(b.dataset.action==="archive"){if(!confirm(`Archiviare il quiz “${q?.titolo||id}”?`))return;state="archiviato";}else if(state==="pubblicato"&&!confirm("Impostare il quiz come pubblicato? La pagina studenti non è ancora collegata."))return;try{await api(`/quiz/${encodeURIComponent(id)}`,{method:"PATCH",body:JSON.stringify({stato:state})});await loadAll();toast("Stato del quiz aggiornato.");}catch(err){toast(err.message,true);}});
+    $("createQuizForm").addEventListener("submit",async e=>{e.preventDefault();$("createQuizBtn").disabled=true;status("createStatus","Creazione quiz in corso…");try{const out=await api("/quiz",{method:"POST",body:JSON.stringify({titolo:$("quizTitle").value,classe:$("quizClass").value,descrizione:$("quizDescription").value})});status("createStatus",`Quiz creato in bozza: ${out.id}`,true);$("createQuizForm").reset();await loadAll();toast("Quiz creato correttamente.");go("quizzes");}catch(err){status("createStatus",err.message);}finally{$("createQuizBtn").disabled=false;}});
+    $("backToQuizzes").addEventListener("click",()=>go("quizzes"));
+    $("optionsContainer").addEventListener("input",updateCorrectOptions);
+    $("optionsContainer").addEventListener("click",e=>{const b=e.target.closest("button[data-remove-option]");if(!b)return;const vals=optionValues();if(vals.length<=2){status("questionStatus","Servono almeno due opzioni.");return;}vals.splice(Number(b.dataset.removeOption),1);renderOptionInputs(vals);});
+    $("addOption").addEventListener("click",()=>{const vals=optionValues();if(vals.length>=6){status("questionStatus","Puoi inserire al massimo 6 opzioni.");return;}vals.push("");renderOptionInputs(vals);});
+    $("questionForm").addEventListener("submit",async e=>{e.preventDefault();if(!selectedQuiz)return;const options=optionValues();if(options.length<2||options.some(v=>!v)){status("questionStatus","Inserisci almeno due opzioni e completa tutti i campi.");return;}$("saveQuestionBtn").disabled=true;status("questionStatus","Salvataggio domanda…");try{await api(`/quiz/${encodeURIComponent(selectedQuiz.id)}/questions`,{method:"POST",body:JSON.stringify({testo:$("questionText").value,opzioni:options,rispostaCorretta:Number($("correctOption").value),spiegazione:$("explanation").value})});status("questionStatus","Domanda salvata.",true);$("questionForm").reset();renderOptionInputs(["","","",""]);await loadQuestions();await loadAll();}catch(err){status("questionStatus",err.message);}finally{$("saveQuestionBtn").disabled=false;}});
+    ["resultSearch","resultClassFilter","resultQuizFilter","resultPeriod"].forEach(id=>$(id).addEventListener(id==="resultSearch"?"input":"change",renderResults));
+    ["analyticsClass","analyticsQuiz","analyticsPeriod"].forEach(id=>$(id).addEventListener("change",renderAnalytics));
+    $("studentSearch").addEventListener("input",renderStudents);
+    $("exportResults").addEventListener("click",exportResults);$("exportStudents").addEventListener("click",exportStudents);$("exportAnalytics").addEventListener("click",exportAnalytics);
+    renderOptionInputs(["","","",""]);
+    if(token){showApp();loadAll().then(()=>go("overview")).catch(()=>{});}else showLogin();
+  })();
   </script>
 </body>
 </html>
