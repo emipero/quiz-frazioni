@@ -1,137 +1,184 @@
-
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#111827">
-  <title>Apri quiz · Quiz Matematica</title>
-  <style>
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#1f2937}
-    header,footer{background:#111827;color:white;padding:22px 24px}
-    .header-content{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
-    .brand{font-size:21px;font-weight:700}
-    .header-label{color:#cbd5e1;font-size:14px}
-    main{width:min(100% - 32px,620px);margin:56px auto;flex:1}
-    .panel{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:32px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
-    .eyebrow{color:#2563eb;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.08em}
-    h1{margin:10px 0;font-size:clamp(25px,5vw,34px)}
-    .intro{color:#6b7280;line-height:1.6;margin-bottom:26px}
-    .field{margin:18px 0}
-    label{display:block;font-weight:700;margin-bottom:8px}
-    input{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-    input:focus{outline:3px solid #bfdbfe;border-color:#2563eb}
-    button{width:100%;border:0;border-radius:8px;padding:14px 18px;background:#2563eb;color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
-    button:hover{background:#1d4ed8}
-    button:disabled{opacity:.6;cursor:not-allowed}
-    .notice{margin-top:20px;padding:14px 16px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-    .error{background:#fef2f2;color:#991b1b}
-    .back{display:inline-block;margin-top:22px;color:#2563eb;text-decoration:none;font-weight:700}
-    footer{margin-top:auto;text-align:center;color:#9ca3af;font-size:13px}
-    @media(max-width:520px){.panel{padding:23px 19px}main{margin:28px auto}}
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111827">
+<title>Quiz · Quiz Matematica</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#1f2937}
+header,footer{background:#111827;color:white;padding:22px 24px}
+.header-content{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.brand{font-size:21px;font-weight:700}.header-label{color:#cbd5e1;font-size:14px}
+main{width:min(100% - 32px,760px);margin:42px auto;flex:1}
+.panel{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:32px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.eyebrow{color:#2563eb;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.08em}
+h1{margin:10px 0;font-size:clamp(25px,5vw,34px)}h2{margin-top:0}
+.intro{color:#6b7280;line-height:1.6;margin-bottom:26px}.field{margin:18px 0}
+label{display:block;font-weight:700;margin-bottom:8px}
+input[type=text]{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #bfdbfe;outline-offset:2px}
+button{width:100%;border:0;border-radius:8px;padding:14px 18px;background:#2563eb;color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
+button:hover{background:#1d4ed8}button:disabled{opacity:.6;cursor:not-allowed}
+.notice{margin-top:20px;padding:14px 16px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.error{background:#fef2f2;color:#991b1b}.success{background:#ecfdf5;color:#065f46}.hidden{display:none!important}
+.back{display:inline-block;margin-top:22px;color:#2563eb;text-decoration:none;font-weight:700}
+footer{margin-top:auto;text-align:center;color:#9ca3af;font-size:13px}
+.quiz-meta{color:#6b7280;margin:4px 0 22px}
+.progress-track{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:18px 0 24px}
+.progress-bar{height:100%;width:0;background:#2563eb;transition:width .2s ease}
+.question-card{border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:16px 0}
+.question-number{color:#2563eb;font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
+.question-text{font-weight:700;line-height:1.5;margin-bottom:16px;white-space:pre-wrap}
+.option{display:flex;align-items:flex-start;gap:10px;padding:12px;margin:8px 0;border:1px solid #e5e7eb;border-radius:9px;cursor:pointer;line-height:1.45;font-weight:400}
+.option:hover{background:#f8fafc;border-color:#93c5fd}.option input{margin-top:3px;flex:0 0 auto}
+.option.correct{border-color:#10b981;background:#ecfdf5}.option.incorrect{border-color:#ef4444;background:#fef2f2}
+.explanation{margin-top:12px;padding:12px 14px;border-radius:8px;background:#f8fafc;color:#374151;line-height:1.5;white-space:pre-wrap}
+.score{font-size:clamp(34px,8vw,52px);font-weight:800;color:#111827;margin:10px 0}
+.score-caption{color:#6b7280}.actions{margin-top:22px}
+@media(max-width:520px){.panel{padding:23px 19px}main{margin:28px auto}header,footer{padding:18px 16px}.brand{font-size:18px}}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-content">
-      <div class="brand">📘 Quiz Matematica</div>
-      <div class="header-label">Area studenti</div>
-    </div>
-  </header>
-
-  <main>
-    <section class="panel">
-      <div class="eyebrow">Accesso alla prova</div>
-      <h1 id="pageTitle">Identificazione studente</h1>
-      <p class="intro">
-        Inserisci nome e cognome per proseguire. Le domande saranno rese
-        disponibili solo dopo la verifica del quiz da parte del server.
-      </p>
-
-      <form id="studentForm">
-        <div class="field">
-          <label for="nome">Nome</label>
-          <input id="nome" name="nome" type="text" maxlength="80"
-                 autocomplete="given-name" required>
-        </div>
-        <div class="field">
-          <label for="cognome">Cognome</label>
-          <input id="cognome" name="cognome" type="text" maxlength="80"
-                 autocomplete="family-name" required>
-        </div>
-        <button id="continueButton" type="submit">Continua</button>
-      </form>
-
-      <div id="status" class="notice" role="status" aria-live="polite">
-        Verifica preliminare: pagina raggiunta correttamente.
-      </div>
-      <a class="back" href="/">← Torna al catalogo</a>
-    </section>
-  </main>
-
-  <footer>Quiz Matematica · Piattaforma didattica</footer>
-
-  <script>
-    "use strict";
-
-    // Supporta /quiz.html?id=ID e /quiz/ID.
-    function leggiQuizId() {
-      const params = new URLSearchParams(window.location.search);
-      const queryId = params.get("id");
-
-      if (queryId && queryId.trim()) return queryId.trim();
-
-      const match = window.location.pathname.match(/^\/quiz\/([^/]+)\/?$/);
-      if (!match) return null;
-
-      try {
-        return decodeURIComponent(match[1]);
-      } catch {
-        return null;
-      }
-    }
-
-    const quizId = leggiQuizId();
-    const statusBox = document.getElementById("status");
-    const form = document.getElementById("studentForm");
-    const continueButton = document.getElementById("continueButton");
-
-    if (!quizId) {
-      form.hidden = true;
-      statusBox.classList.add("error");
-      statusBox.textContent =
-        "ID del quiz mancante o non valido. Torna al catalogo e seleziona una prova.";
-    } else {
-      statusBox.textContent =
-        "Quiz selezionato: " + quizId +
-        ". Inserisci nome e cognome. L'avvio sarà attivato dopo il collegamento al servizio studenti.";
-    }
-
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
-      if (!quizId) return;
-
-      const nome = document.getElementById("nome").value.trim();
-      const cognome = document.getElementById("cognome").value.trim();
-
-      if (!nome || !cognome) {
-        statusBox.classList.add("error");
-        statusBox.textContent = "Inserisci sia il nome sia il cognome.";
-        return;
-      }
-
-      // In questa fase i dati restano nel browser.
-      // Nessun invio o salvataggio viene ancora effettuato.
-      statusBox.classList.remove("error");
-      statusBox.textContent =
-        "Identificazione compilata per il quiz " + quizId +
-        ". L'avvio della prova non è ancora attivo: manca il collegamento all'API studenti.";
-
-      continueButton.disabled = true;
-      continueButton.textContent = "In attesa dell'attivazione";
-    });
-  </script>
+<header><div class="header-content"><div class="brand">📘 Quiz Matematica</div><div class="header-label">Area studenti</div></div></header>
+<main>
+<section id="accessPanel" class="panel">
+<div class="eyebrow">Accesso alla prova</div><h1 id="pageTitle">Identificazione studente</h1>
+<p class="intro">Inserisci nome e cognome per iniziare. Le domande saranno caricate dal server e le risposte corrette non saranno mostrate durante la prova.</p>
+<form id="studentForm">
+<div class="field"><label for="nome">Nome</label><input id="nome" name="nome" type="text" maxlength="80" autocomplete="given-name" required></div>
+<div class="field"><label for="cognome">Cognome</label><input id="cognome" name="cognome" type="text" maxlength="80" autocomplete="family-name" required></div>
+<button id="continueButton" type="submit">Inizia il quiz</button>
+</form>
+<div id="status" class="notice" role="status" aria-live="polite">Verifica del quiz in corso…</div>
+<a class="back" href="/">← Torna al catalogo</a>
+</section>
+<section id="quizPanel" class="panel hidden">
+<div class="eyebrow">Prova in corso</div><h1 id="quizTitle">Quiz</h1><p id="quizMeta" class="quiz-meta"></p>
+<div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
+<p id="progressText" class="quiz-meta"></p>
+<form id="quizForm"><div id="questionsContainer"></div><button id="submitButton" type="submit">Consegna il quiz</button></form>
+<div id="quizStatus" class="notice hidden" role="status" aria-live="polite"></div>
+</section>
+<section id="resultPanel" class="panel hidden">
+<div class="eyebrow">Prova consegnata</div><h1>Il tuo risultato</h1><div id="scoreValue" class="score"></div><p id="scoreCaption" class="score-caption"></p>
+<div class="notice success">La prova è stata registrata correttamente. Puoi consultare le risposte corrette e le spiegazioni quando sei pronto.</div>
+<div class="actions"><button id="showSolutionsButton" type="button">Visualizza soluzioni</button></div>
+<div id="resultStatus" class="notice hidden" role="status" aria-live="polite"></div><div id="reviewContainer"></div>
+<a class="back" href="/">← Torna al catalogo</a>
+</section>
+</main>
+<footer>Quiz Matematica · Piattaforma didattica</footer>
+<script>
+"use strict";
+const API_URL="https://quiz-api.basketnotes.workers.dev";
+function leggiQuizId(){
+ const params=new URLSearchParams(window.location.search),queryId=params.get("id");
+ if(queryId&&queryId.trim())return queryId.trim();
+ const match=window.location.pathname.match(/^\/quiz\/([^/]+)\/?$/);
+ if(!match)return null;
+ try{return decodeURIComponent(match[1]);}catch{return null;}
+}
+const quizId=leggiQuizId();
+const accessPanel=document.getElementById("accessPanel"),quizPanel=document.getElementById("quizPanel"),resultPanel=document.getElementById("resultPanel");
+const studentForm=document.getElementById("studentForm"),continueButton=document.getElementById("continueButton"),statusBox=document.getElementById("status");
+const quizForm=document.getElementById("quizForm"),questionsContainer=document.getElementById("questionsContainer"),submitButton=document.getElementById("submitButton"),quizStatus=document.getElementById("quizStatus");
+const scoreValue=document.getElementById("scoreValue"),scoreCaption=document.getElementById("scoreCaption"),showSolutionsButton=document.getElementById("showSolutionsButton"),resultStatus=document.getElementById("resultStatus"),reviewContainer=document.getElementById("reviewContainer");
+let attemptId=null,currentQuestions=[],submitted=false,solutionsLoaded=false;
+function mostraMessaggio(element,message,type="info"){
+ element.textContent=message;element.classList.remove("hidden","error","success");
+ if(type==="error")element.classList.add("error");
+ if(type==="success")element.classList.add("success");
+}
+async function leggiRisposta(response){
+ const text=await response.text();let data={};
+ try{data=text?JSON.parse(text):{};}catch{throw new Error("Il server ha restituito una risposta non leggibile.");}
+ if(!response.ok)throw new Error(data.error||`Errore del server (${response.status}).`);
+ return data;
+}
+function aggiornaProgresso(){
+ const answered=currentQuestions.filter(q=>quizForm.querySelector(`input[name="question-${q.id}"]:checked`)).length;
+ const total=currentQuestions.length,percentage=total?(answered/total)*100:0;
+ document.getElementById("progressBar").style.width=`${percentage}%`;
+ document.getElementById("progressText").textContent=`${answered} domande completate su ${total}`;
+}
+function mostraDomande(questions){
+ questionsContainer.innerHTML="";
+ questions.forEach((question,index)=>{
+  const card=document.createElement("section");card.className="question-card";
+  const number=document.createElement("div");number.className="question-number";number.textContent=`Domanda ${index+1} di ${questions.length}`;
+  const text=document.createElement("div");text.className="question-text";text.textContent=question.testo;
+  card.append(number,text);
+  question.opzioni.forEach((optionText,optionIndex)=>{
+   const label=document.createElement("label");label.className="option";
+   const radio=document.createElement("input");radio.type="radio";radio.name=`question-${question.id}`;radio.value=String(optionIndex);radio.addEventListener("change",aggiornaProgresso);
+   const option=document.createElement("span");option.textContent=optionText;label.append(radio,option);card.appendChild(label);
+  });
+  questionsContainer.appendChild(card);
+ });
+ aggiornaProgresso();
+}
+studentForm.addEventListener("submit",async event=>{
+ event.preventDefault();if(!quizId||continueButton.disabled)return;
+ const nome=document.getElementById("nome").value.trim(),cognome=document.getElementById("cognome").value.trim();
+ if(!nome||!cognome){mostraMessaggio(statusBox,"Inserisci sia il nome sia il cognome.","error");return;}
+ continueButton.disabled=true;continueButton.textContent="Avvio in corso…";mostraMessaggio(statusBox,"Contatto il server e preparo la prova…");
+ try{
+  const response=await fetch(`${API_URL}/public/quiz/${encodeURIComponent(quizId)}/start`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome,cognome})});
+  const data=await leggiRisposta(response);
+  if(!data.success||!data.tentativo_id||!Array.isArray(data.domande))throw new Error("La risposta del server non contiene i dati necessari per iniziare.");
+  if(data.domande.length===0)throw new Error("Il quiz non contiene domande.");
+  attemptId=data.tentativo_id;currentQuestions=data.domande;
+  document.getElementById("quizTitle").textContent=data.quiz?.titolo||"Quiz di matematica";
+  document.getElementById("quizMeta").textContent=data.quiz?.classe?`Classe: ${data.quiz.classe}`:"";
+  mostraDomande(currentQuestions);accessPanel.classList.add("hidden");quizPanel.classList.remove("hidden");
+  document.title=`${data.quiz?.titolo||"Quiz"} · Quiz Matematica`;
+ }catch(error){mostraMessaggio(statusBox,error.message||"Non è stato possibile avviare il quiz.","error");continueButton.disabled=false;continueButton.textContent="Riprova";}
+});
+quizForm.addEventListener("submit",async event=>{
+ event.preventDefault();if(!attemptId||submitted||submitButton.disabled)return;
+ const unanswered=currentQuestions.filter(q=>!quizForm.querySelector(`input[name="question-${q.id}"]:checked`)).length;
+ if(unanswered>0&&!window.confirm(`Hai lasciato senza risposta ${unanswered} ${unanswered===1?"domanda":"domande"}. Vuoi consegnare comunque?`))return;
+ const risposte={};
+ currentQuestions.forEach(q=>{const selected=quizForm.querySelector(`input[name="question-${q.id}"]:checked`);if(selected)risposte[String(q.id)]=Number(selected.value);});
+ submitButton.disabled=true;submitButton.textContent="Consegna in corso…";mostraMessaggio(quizStatus,"Il server sta correggendo la prova…");
+ try{
+  const response=await fetch(`${API_URL}/public/attempts/${encodeURIComponent(attemptId)}/submit`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({risposte})});
+  const data=await leggiRisposta(response);if(!data.success)throw new Error("Il server non ha confermato la consegna.");
+  submitted=true;scoreValue.textContent=`${data.punteggio} / ${data.totale}`;scoreCaption.textContent=`Risultato: ${data.percentuale}%`;
+  quizPanel.classList.add("hidden");resultPanel.classList.remove("hidden");document.title="Risultato · Quiz Matematica";
+ }catch(error){mostraMessaggio(quizStatus,error.message||"Errore durante la consegna.","error");submitButton.disabled=false;submitButton.textContent="Riprova la consegna";}
+});
+showSolutionsButton.addEventListener("click",async()=>{
+ if(!attemptId||solutionsLoaded||showSolutionsButton.disabled)return;
+ showSolutionsButton.disabled=true;showSolutionsButton.textContent="Caricamento soluzioni…";mostraMessaggio(resultStatus,"Recupero le soluzioni dal server…");
+ try{
+  const response=await fetch(`${API_URL}/public/attempts/${encodeURIComponent(attemptId)}/result`),data=await leggiRisposta(response);
+  if(!data.success||!Array.isArray(data.domande))throw new Error("Il server non ha restituito le soluzioni.");
+  reviewContainer.innerHTML="";
+  data.domande.forEach((q,index)=>{
+   const card=document.createElement("section");card.className="question-card";
+   const number=document.createElement("div");number.className="question-number";number.textContent=`Domanda ${index+1}`;
+   const text=document.createElement("div");text.className="question-text";text.textContent=q.testo;card.append(number,text);
+   q.opzioni.forEach((optionText,optionIndex)=>{
+    const option=document.createElement("div");option.className="option";
+    if(optionIndex===q.risposta_corretta)option.classList.add("correct");else if(optionIndex===q.risposta_data)option.classList.add("incorrect");
+    const marker=document.createElement("span");marker.textContent=optionIndex===q.risposta_corretta?"✓ ":optionIndex===q.risposta_data?"✕ ":"";
+    const label=document.createElement("span");label.textContent=optionText;option.append(marker,label);card.appendChild(option);
+   });
+   const outcome=document.createElement("p");outcome.className="quiz-meta";
+   outcome.textContent=q.corretta?"Risposta corretta":q.risposta_data===null?"Nessuna risposta selezionata":"Risposta non corretta";card.appendChild(outcome);
+   if(q.spiegazione){const explanation=document.createElement("div");explanation.className="explanation";explanation.textContent=`Spiegazione: ${q.spiegazione}`;card.appendChild(explanation);}
+   reviewContainer.appendChild(card);
+  });
+  solutionsLoaded=true;mostraMessaggio(resultStatus,"Soluzioni caricate correttamente.","success");showSolutionsButton.classList.add("hidden");
+ }catch(error){mostraMessaggio(resultStatus,error.message||"Non è stato possibile caricare le soluzioni.","error");showSolutionsButton.disabled=false;showSolutionsButton.textContent="Riprova a visualizzare le soluzioni";}
+});
+if(!quizId){
+ studentForm.hidden=true;mostraMessaggio(statusBox,"ID del quiz mancante o non valido. Torna al catalogo e seleziona una prova.","error");continueButton.disabled=true;
+}else mostraMessaggio(statusBox,`Quiz selezionato: ${quizId}. Inserisci nome e cognome per iniziare.`);
+</script>
 </body>
 </html>
 
