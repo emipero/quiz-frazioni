@@ -3,74 +3,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
+<meta name="theme-color" content="#073B68">
+<meta name="description" content="Svolgi il tuo quiz di matematica e consulta il risultato e le spiegazioni.">
 <title>Quiz · Quiz Matematica</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light;--navy:#073B68;--deep:#06294D;--blue:#087FC4;--bright:#1599DF;--ice:#F2F7FB;--ink:#102D4C;--muted:#60758B;--line:#DCE7F0;--green:#147A45;--green-bg:#E8F7EF;--red:#A12C38;--red-bg:#FFF0F1;--shadow:0 14px 38px rgba(8,48,82,.09);font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;background:#f3f4f6;color:#1f2937}
-header,footer{background:#111827;color:white;padding:22px 24px}
-.header-content{max-width:900px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.brand{font-size:21px;font-weight:700}.header-label{color:#cbd5e1;font-size:14px}
-main{width:min(100% - 32px,760px);margin:42px auto;flex:1}
-.panel{background:white;border:1px solid #e5e7eb;border-radius:16px;padding:32px;box-shadow:0 4px 18px rgba(0,0,0,.05)}
-.eyebrow{color:#2563eb;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.08em}
-h1{margin:10px 0;font-size:clamp(25px,5vw,34px)}h2{margin-top:0}
-.intro{color:#6b7280;line-height:1.6;margin-bottom:26px}.field{margin:18px 0}
-label{display:block;font-weight:700;margin-bottom:8px}
-input[type=text]{width:100%;padding:13px 14px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
-input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #bfdbfe;outline-offset:2px}
-button{width:100%;border:0;border-radius:8px;padding:14px 18px;background:#2563eb;color:white;font:inherit;font-weight:700;cursor:pointer;margin-top:10px}
-button:hover{background:#1d4ed8}button:disabled{opacity:.6;cursor:not-allowed}
-.notice{margin-top:20px;padding:14px 16px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
-.error{background:#fef2f2;color:#991b1b}.success{background:#ecfdf5;color:#065f46}.hidden{display:none!important}
-.back{display:inline-block;margin-top:22px;color:#2563eb;text-decoration:none;font-weight:700}
-footer{margin-top:auto;text-align:center;color:#9ca3af;font-size:13px}
-.quiz-meta{color:#6b7280;margin:4px 0 22px}
-.progress-track{height:8px;background:#e5e7eb;border-radius:999px;overflow:hidden;margin:18px 0 24px}
-.progress-bar{height:100%;width:0;background:#2563eb;transition:width .2s ease}
-.question-card{border:1px solid #e5e7eb;border-radius:12px;padding:20px;margin:16px 0}
-.question-number{color:#2563eb;font-size:12px;font-weight:700;text-transform:uppercase;margin-bottom:8px}
-.question-text{font-weight:700;line-height:1.5;margin-bottom:16px;white-space:pre-wrap}
-.option{display:flex;align-items:flex-start;gap:10px;padding:12px;margin:8px 0;border:1px solid #e5e7eb;border-radius:9px;cursor:pointer;line-height:1.45;font-weight:400}
-.option:hover{background:#f8fafc;border-color:#93c5fd}.option input{margin-top:3px;flex:0 0 auto}
-.option.correct{border-color:#10b981;background:#ecfdf5}.option.incorrect{border-color:#ef4444;background:#fef2f2}
-.explanation{margin-top:12px;padding:12px 14px;border-radius:8px;background:#f8fafc;color:#374151;line-height:1.5;white-space:pre-wrap}
-.score{font-size:clamp(34px,8vw,52px);font-weight:800;color:#111827;margin:10px 0}
-.score-caption{color:#6b7280}.actions{margin-top:22px}
-@media(max-width:520px){.panel{padding:23px 19px}main{margin:28px auto}header,footer{padding:18px 16px}.brand{font-size:18px}}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff 0%,var(--ice) 100%);color:var(--ink)}
+button,input{font:inherit}
+.site-header{height:78px;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand-mark{width:45px;height:45px}.brand-divider{height:32px;width:1px;background:var(--line)}.brand-name{font-family:Manrope,sans-serif;font-size:20px;font-weight:800;letter-spacing:-.05em;color:var(--deep)}
+.header-label{padding:9px 14px;border-radius:999px;background:#EAF3FA;color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.03em}
+main{width:min(100% - 36px,850px);margin:38px auto 52px;flex:1}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(23px,4vw,38px);box-shadow:var(--shadow)}
+.eyebrow{display:flex;align-items:center;gap:9px;color:var(--blue);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.14em}
+.eyebrow:before{content:"";width:22px;height:2px;border-radius:3px;background:var(--bright)}
+h1{font-family:Manrope,sans-serif;color:var(--deep);font-size:clamp(27px,4vw,37px);letter-spacing:-.05em;line-height:1.15;margin:12px 0 11px}
+h2{font-family:Manrope,sans-serif;color:var(--deep);letter-spacing:-.035em;margin-top:0}
+.intro{color:var(--muted);line-height:1.65;margin:0 0 27px;max-width:690px}
+.field{margin:18px 0}label{display:block;font-weight:700;margin-bottom:8px;color:var(--ink)}
+input[type=text]{width:100%;padding:14px 15px;border:1px solid #C8D7E3;border-radius:11px;background:#FBFDFF;color:var(--ink);font:inherit;transition:border-color .18s,box-shadow .18s}
+input[type=text]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(21,153,223,.13)}
+button{width:100%;border:0;border-radius:11px;padding:14px 19px;background:linear-gradient(135deg,#1599DF,#087FC4);color:#fff;font:inherit;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 8px 20px rgba(8,127,196,.2);transition:transform .18s,filter .18s}
+button:hover{filter:brightness(1.05);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8F6;outline-offset:3px}
+.notice{margin-top:20px;padding:14px 16px;border:1px solid #CDE4F3;border-radius:11px;background:#EFF8FD;color:#15577E;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
+.error{border-color:#F0C9CD;background:var(--red-bg);color:var(--red)}.success{border-color:#BDE5CC;background:var(--green-bg);color:var(--green)}.hidden{display:none!important}
+.back{display:inline-flex;align-items:center;gap:7px;margin-top:23px;color:var(--blue);text-decoration:none;font-weight:800;font-size:14px}.back:hover{text-decoration:underline}
+.site-footer{margin-top:auto;border-top:1px solid var(--line);background:#fff;text-align:center;color:#71859A;padding:22px 16px;font-size:12px}
+.quiz-meta{color:var(--muted);margin:6px 0 18px;line-height:1.5}
+.progress-shell{padding:16px 18px;background:#F3F8FC;border:1px solid #E1EDF5;border-radius:13px;margin:20px 0 24px}
+.progress-top{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:10px}
+.progress-track{height:9px;background:#DCE8F1;border-radius:999px;overflow:hidden}
+.progress-bar{height:100%;width:0;background:linear-gradient(90deg,#087FC4,#39B9F5);border-radius:999px;transition:width .25s ease}
+.question-card{border:1px solid var(--line);border-radius:15px;padding:21px;margin:15px 0;background:#fff}
+.question-number{color:var(--blue);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px}
+.question-text{font-weight:800;color:var(--deep);line-height:1.55;margin-bottom:17px;white-space:pre-wrap;font-size:17px}
+.option{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;margin:9px 0;border:1px solid var(--line);border-radius:11px;cursor:pointer;line-height:1.5;font-weight:500;color:#29445E;background:#FCFDFE;transition:background .16s,border-color .16s}
+.option:hover{background:#F2F8FC;border-color:#A9CFE5}.option input{margin-top:4px;flex:0 0 auto;accent-color:var(--blue)}
+.option.correct{border-color:#8FD0AA;background:var(--green-bg);color:#145B36}.option.incorrect{border-color:#E9AAB0;background:var(--red-bg);color:#8F2933}
+.explanation{margin-top:12px;padding:14px 15px;border-radius:10px;background:#F1F6FA;color:#35516A;line-height:1.6;white-space:pre-wrap;border-left:3px solid #8CBBD8}
+.score{font-family:Manrope,sans-serif;font-size:clamp(38px,8vw,56px);font-weight:800;letter-spacing:-.055em;color:var(--navy);margin:13px 0 4px}
+.score-caption{color:var(--muted);margin:0 0 20px;font-weight:600}
+.actions{margin-top:22px}
+@media(min-width:650px){#studentForm{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#studentForm button{grid-column:1/-1;margin-top:14px}}
+@media(max-width:520px){.site-header{height:70px;padding:0 16px}.brand{gap:8px}.brand-mark{width:39px;height:39px}.brand-divider{display:none}.brand-name{font-size:17px}.header-label{font-size:10px;padding:8px 10px}main{margin:24px auto 38px}.panel{border-radius:16px;padding:23px 18px}.question-card{padding:17px 14px}.question-text{font-size:16px}.progress-shell{padding:14px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
 </style>
 </head>
 <body>
-<header><div class="header-content"><div class="brand">📘 Quiz Matematica</div><div class="header-label">Area studenti</div></div></header>
+<header class="site-header">
+  <a class="brand" href="/" aria-label="Torna alla homepage Quiz Matematica">
+    <img class="brand-mark" src="/logo-quiz-matematica.webp" alt="Logo Quiz Matematica">
+    <span class="brand-divider" aria-hidden="true"></span><span class="brand-name">QUIZ MATEMATICA</span>
+  </a>
+  <span class="header-label">AREA STUDENTI</span>
+</header>
 <main>
 <section id="accessPanel" class="panel">
-<div class="eyebrow">Accesso alla prova</div><h1 id="pageTitle">Identificazione studente</h1>
-<p class="intro">Inserisci nome e cognome per iniziare. Le domande saranno caricate dal server e le risposte corrette non saranno mostrate durante la prova.</p>
-<form id="studentForm">
-<div class="field"><label for="nome">Nome</label><input id="nome" name="nome" type="text" maxlength="80" autocomplete="given-name" required></div>
-<div class="field"><label for="cognome">Cognome</label><input id="cognome" name="cognome" type="text" maxlength="80" autocomplete="family-name" required></div>
-<button id="continueButton" type="submit">Inizia il quiz</button>
-</form>
-<div id="status" class="notice" role="status" aria-live="polite">Verifica del quiz in corso…</div>
-<a class="back" href="/">← Torna al catalogo</a>
+  <div class="eyebrow">Accesso alla prova</div><h1 id="pageTitle">Identificazione studente</h1>
+  <p class="intro">Inserisci nome e cognome per iniziare. Le domande saranno caricate dal server e le risposte corrette non saranno mostrate durante la prova.</p>
+  <form id="studentForm">
+    <div class="field"><label for="nome">Nome</label><input id="nome" name="nome" type="text" maxlength="80" autocomplete="given-name" required placeholder="Il tuo nome"></div>
+    <div class="field"><label for="cognome">Cognome</label><input id="cognome" name="cognome" type="text" maxlength="80" autocomplete="family-name" required placeholder="Il tuo cognome"></div>
+    <button id="continueButton" type="submit">Inizia il quiz <span aria-hidden="true">→</span></button>
+  </form>
+  <div id="status" class="notice" role="status" aria-live="polite">Verifica del quiz in corso…</div>
+  <a class="back" href="/">← Torna al catalogo</a>
 </section>
 <section id="quizPanel" class="panel hidden">
-<div class="eyebrow">Prova in corso</div><h1 id="quizTitle">Quiz</h1><p id="quizMeta" class="quiz-meta"></p>
-<div class="progress-track" aria-hidden="true"><div id="progressBar" class="progress-bar"></div></div>
-<p id="progressText" class="quiz-meta"></p>
-<form id="quizForm"><div id="questionsContainer"></div><button id="submitButton" type="submit">Consegna il quiz</button></form>
-<div id="quizStatus" class="notice hidden" role="status" aria-live="polite"></div>
+  <div class="eyebrow">Prova in corso</div><h1 id="quizTitle">Quiz</h1><p id="quizMeta" class="quiz-meta"></p>
+  <div class="progress-shell">
+    <div class="progress-top"><span>Avanzamento della prova</span><span id="progressText">0 domande completate</span></div>
+    <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Avanzamento del quiz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
+  </div>
+  <form id="quizForm"><div id="questionsContainer"></div><button id="submitButton" type="submit">Consegna il quiz <span aria-hidden="true">→</span></button></form>
+  <div id="quizStatus" class="notice hidden" role="status" aria-live="polite"></div>
 </section>
 <section id="resultPanel" class="panel hidden">
-<div class="eyebrow">Prova consegnata</div><h1>Il tuo risultato</h1><div id="scoreValue" class="score"></div><p id="scoreCaption" class="score-caption"></p>
-<div class="notice success">La prova è stata registrata correttamente. Puoi consultare le risposte corrette e le spiegazioni quando sei pronto.</div>
-<div class="actions"><button id="showSolutionsButton" type="button">Visualizza soluzioni</button></div>
-<div id="resultStatus" class="notice hidden" role="status" aria-live="polite"></div><div id="reviewContainer"></div>
-<a class="back" href="/">← Torna al catalogo</a>
+  <div class="eyebrow">Prova consegnata</div><h1>Il tuo risultato</h1><div id="scoreValue" class="score"></div><p id="scoreCaption" class="score-caption"></p>
+  <div class="notice success">La prova è stata registrata correttamente. Puoi consultare le risposte corrette e le spiegazioni quando sei pronto.</div>
+  <div class="actions"><button id="showSolutionsButton" type="button">Visualizza soluzioni <span aria-hidden="true">→</span></button></div>
+  <div id="resultStatus" class="notice hidden" role="status" aria-live="polite"></div><div id="reviewContainer"></div>
+  <a class="back" href="/">← Torna al catalogo</a>
 </section>
 </main>
-<footer>Quiz Matematica · Piattaforma didattica</footer>
+<footer class="site-footer">Quiz Matematica · Piattaforma didattica</footer>
 <script>
+
 "use strict";
 const API_URL="https://quiz-api.basketnotes.workers.dev";
 function leggiQuizId(){
@@ -101,6 +124,7 @@ function aggiornaProgresso(){
  const answered=currentQuestions.filter(q=>quizForm.querySelector(`input[name="question-${q.id}"]:checked`)).length;
  const total=currentQuestions.length,percentage=total?(answered/total)*100:0;
  document.getElementById("progressBar").style.width=`${percentage}%`;
+ document.getElementById("progressTrack").setAttribute("aria-valuenow",String(Math.round(percentage)));
  document.getElementById("progressText").textContent=`${answered} domande completate su ${total}`;
 }
 function mostraDomande(questions){
@@ -178,7 +202,7 @@ showSolutionsButton.addEventListener("click",async()=>{
 if(!quizId){
  studentForm.hidden=true;mostraMessaggio(statusBox,"ID del quiz mancante o non valido. Torna al catalogo e seleziona una prova.","error");continueButton.disabled=true;
 }else mostraMessaggio(statusBox,`Quiz selezionato: ${quizId}. Inserisci nome e cognome per iniziare.`);
+
 </script>
 </body>
 </html>
-
