@@ -320,6 +320,16 @@
     }
     @media(max-width:760px){.desktop-sidebar-toggle{display:none!important}}
 
+  
+    /* Archivio risultati: selezione multipla e cancellazione esplicita */
+    .result-row-select,#selectVisibleResults{width:16px;height:16px;accent-color:#087FC4;cursor:pointer}
+    .btn-danger{background:#FFF0F1!important;color:#A12C38!important;border:1px solid #E8BFC3!important;box-shadow:none!important}
+    .btn-danger:hover:not(:disabled){background:#FCE1E4!important}
+    .btn-danger:disabled{opacity:.45;cursor:not-allowed}
+    .result-delete-one{padding:7px 10px;font-size:.76rem;white-space:nowrap}
+    #deleteSelectedResults{white-space:nowrap}
+    @media(max-width:760px){#deleteSelectedResults{font-size:.75rem;padding:8px 10px}}
+
   </style>
 </head>
 <body>
@@ -414,7 +424,7 @@
 
         <section id="page-results" class="section">
           <div class="page-head"><div><div class="eyebrow">Archivio</div><h1>Risultati studenti</h1><p>Consulta, filtra ed esporta le consegne registrate.</p></div><button id="exportResults" class="btn-secondary" type="button">↓ Esporta CSV</button></div>
-          <div class="toolbar"><div class="toolbar-left"><input id="resultSearch" class="control search" type="search" placeholder="Cerca studente o quiz…"><select id="resultClassFilter" class="control"><option value="">Tutte le classi</option></select><select id="resultQuizFilter" class="control"><option value="">Tutti i quiz</option></select></div><div class="toolbar-right"><select id="resultPeriod" class="control"><option value="all">Tutto il periodo</option><option value="30">Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option><option value="365">Ultimi 12 mesi</option></select></div></div>
+          <div class="toolbar"><div class="toolbar-left"><input id="resultSearch" class="control search" type="search" placeholder="Cerca studente o quiz…"><select id="resultClassFilter" class="control"><option value="">Tutte le classi</option></select><select id="resultQuizFilter" class="control"><option value="">Tutti i quiz</option></select></div><div class="toolbar-right"><select id="resultPeriod" class="control"><option value="all">Tutto il periodo</option><option value="30">Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option><option value="365">Ultimi 12 mesi</option></select><button id="deleteSelectedResults" class="btn-danger" type="button" disabled>Elimina selezionati (0)</button></div></div>
           <div id="resultsTable" class="panel panel-pad"><div class="empty">Caricamento risultati…</div></div>
           <p class="muted-note">I risultati storici senza quiz_id sono mostrati come “Quiz storico / non associato”.</p>
         </section>
@@ -434,6 +444,7 @@
     let token = sessionStorage.getItem(TOKEN_KEY) || "";
     let quizzes = [];
     let results = [];
+    const selectedResultIds = new Set();
     let selectedQuiz = null;
     let toastTimer;
     const $ = id => document.getElementById(id);
@@ -487,7 +498,52 @@
     function updateCorrectOptions(){const values=optionValues(),sel=$("correctOption"),prev=Number(sel.value||0);sel.innerHTML=values.map((v,i)=>`<option value="${i}">Opzione ${i+1}${v?": "+esc(v):""}</option>`).join("");sel.value=String(Math.min(prev,Math.max(0,values.length-1)));}
     function renderOptionInputs(values=["","","",""]){$("optionsContainer").innerHTML=values.map((v,i)=>`<div class="option-line"><input type="text" maxlength="300" aria-label="Opzione ${i+1}" placeholder="Opzione ${i+1}" value="${esc(v)}"><button class="btn-danger" data-remove-option="${i}" type="button" aria-label="Rimuovi opzione ${i+1}">×</button></div>`).join("");updateCorrectOptions();}
     function getFilteredResults(prefix){let rows=[...results];if(prefix==="result"){const q=($("resultSearch").value||"").toLocaleLowerCase("it"),cl=$("resultClassFilter").value,quiz=$("resultQuizFilter").value,days=$("resultPeriod").value;if(q)rows=rows.filter(r=>`${r.nome} ${r.quiz_titolo||""}`.toLocaleLowerCase("it").includes(q));if(cl)rows=rows.filter(r=>r.quiz_classe===cl);if(quiz)rows=rows.filter(r=>r.quiz_id===quiz);if(days!=="all")rows=rows.filter(r=>{const d=new Date(r.data_consegna);return !Number.isNaN(d.getTime())&&Date.now()-d.getTime()<=Number(days)*86400000;});}return rows;}
-    function renderResults(){const rows=getFilteredResults("result");const host=$("resultsTable");if(!rows.length){host.innerHTML='<div class="empty">Nessun risultato corrisponde ai filtri.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Studente</th><th>Quiz</th><th>Classe</th><th>Punteggio</th><th>Percentuale</th><th>Consegna</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${esc(r.nome)}</strong></td><td>${esc(r.quiz_titolo||"Quiz storico / non associato")}</td><td>${esc(r.quiz_classe||"—")}</td><td>${esc(r.punteggio)} / ${esc(r.totale)}</td><td><strong>${esc(r.percentuale)}%</strong></td><td>${fmtDate(r.data_consegna)}</td></tr>`).join("")}</tbody></table></div><div class="metric-inline" style="padding:12px 2px 0">${rows.length} risultati visualizzati</div>`;}
+    function updateDeleteSelectionControl(){
+      const button=$("deleteSelectedResults");
+      if(!button)return;
+      button.disabled=selectedResultIds.size===0;
+      button.textContent=`Elimina selezionati (${selectedResultIds.size})`;
+    }
+    function renderResults(){
+      const rows=getFilteredResults("result");
+      const host=$("resultsTable");
+      if(!rows.length){
+        host.innerHTML='<div class="empty">Nessun risultato corrisponde ai filtri.</div>';
+        updateDeleteSelectionControl();
+        return;
+      }
+      const visibleIds=rows.map(r=>Number(r.id)).filter(Number.isSafeInteger);
+      const allVisibleSelected=visibleIds.length>0&&visibleIds.every(id=>selectedResultIds.has(id));
+      host.innerHTML=`<div class="table-wrap"><table><thead><tr><th><input id="selectVisibleResults" type="checkbox" aria-label="Seleziona tutti i risultati visualizzati" ${allVisibleSelected?"checked":""}></th><th>Studente</th><th>Quiz</th><th>Classe</th><th>Punteggio</th><th>Percentuale</th><th>Consegna</th><th>Azioni</th></tr></thead><tbody>${rows.map(r=>{const id=Number(r.id);const selectable=Number.isSafeInteger(id)&&id>0;return `<tr><td>${selectable?`<input class="result-row-select" type="checkbox" data-result-id="${id}" aria-label="Seleziona risultato di ${esc(r.nome)}" ${selectedResultIds.has(id)?"checked":""}>`:"—"}</td><td><strong>${esc(r.nome)}</strong></td><td>${esc(r.quiz_titolo||"Quiz storico / non associato")}</td><td>${esc(r.quiz_classe||"—")}</td><td>${esc(r.punteggio)} / ${esc(r.totale)}</td><td><strong>${esc(r.percentuale)}%</strong></td><td>${fmtDate(r.data_consegna)}</td><td>${selectable?`<button class="btn-danger result-delete-one" type="button" data-result-id="${id}" aria-label="Elimina risultato di ${esc(r.nome)}">Elimina</button>`:"—"}</td></tr>`;}).join("")}</tbody></table></div><div class="metric-inline" style="padding:12px 2px 0">${rows.length} risultati visualizzati · ${selectedResultIds.size} selezionati</div>`;
+      $("selectVisibleResults").addEventListener("change",e=>{
+        visibleIds.forEach(id=>e.target.checked?selectedResultIds.add(id):selectedResultIds.delete(id));
+        renderResults();
+      });
+      host.querySelectorAll(".result-row-select").forEach(input=>input.addEventListener("change",()=>{
+        const id=Number(input.dataset.resultId);
+        input.checked?selectedResultIds.add(id):selectedResultIds.delete(id);
+        renderResults();
+      }));
+      host.querySelectorAll(".result-delete-one").forEach(button=>button.addEventListener("click",()=>{
+        deleteResults([Number(button.dataset.resultId)]);
+      }));
+      updateDeleteSelectionControl();
+    }
+    async function deleteResults(ids){
+      const uniqueIds=[...new Set(ids)].filter(id=>Number.isSafeInteger(id)&&id>0);
+      if(!uniqueIds.length)return;
+      const label=uniqueIds.length===1?"il risultato selezionato":`${uniqueIds.length} risultati selezionati`;
+      const confirmed=window.confirm(`Confermi l'eliminazione di ${label}?\n\nI risultati saranno rimossi dalle statistiche e dagli export. Per i tentativi moderni verrà eliminato anche il tentativo collegato. L'operazione non è reversibile.`);
+      if(!confirmed)return;
+      try{
+        const response=await api("/results",{method:"DELETE",body:JSON.stringify({ids:uniqueIds})});
+        uniqueIds.forEach(id=>selectedResultIds.delete(id));
+        await loadAll();
+        toast(response.message||"Risultati eliminati.");
+      }catch(error){
+        toast(error.message||"Impossibile eliminare i risultati.",true);
+      }
+    }
     function groupStudents(){const map=new Map();results.forEach(r=>{const key=String(r.nome||"Senza nome").trim().toLocaleLowerCase("it");if(!map.has(key))map.set(key,{nome:String(r.nome||"Senza nome").trim(),rows:[]});map.get(key).rows.push(r);});return [...map.values()].map(s=>({...s,media:average(s.rows),last:s.rows.map(r=>new Date(r.data_consegna)).filter(d=>!Number.isNaN(d.getTime())).sort((a,b)=>b-a)[0]||null})).sort((a,b)=>a.nome.localeCompare(b.nome,"it"));}
     function renderStudents(){const query=($("studentSearch")?.value||"").trim().toLocaleLowerCase("it");const rows=groupStudents().filter(s=>!query||s.nome.toLocaleLowerCase("it").includes(query));const host=$("studentsTable");if(!rows.length){host.innerHTML='<div class="empty">Nessuno studente trovato.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Studente</th><th>Quiz svolti</th><th>Tentativi</th><th>Media</th><th>Ultima consegna</th></tr></thead><tbody>${rows.map(s=>`<tr><td><strong>${esc(s.nome)}</strong></td><td>${unique(s.rows.map(r=>r.quiz_id||r.quiz_titolo||"storico")).length}</td><td>${s.rows.length}</td><td><strong>${pct(s.media)}</strong></td><td>${s.last?s.last.toLocaleString("it-IT"):"—"}</td></tr>`).join("")}</tbody></table></div>`;}
     function renderClasses(){const map=new Map();results.forEach(r=>{const cl=r.quiz_classe||"Non associata";if(!map.has(cl))map.set(cl,[]);map.get(cl).push(r);});const host=$("classesTable");const rows=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],"it"));if(!rows.length){host.innerHTML='<div class="empty">Non ci sono ancora risultati associati a classi.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Classe</th><th>Quiz associati</th><th>Tentativi</th><th>Studenti</th><th>Media risultati</th></tr></thead><tbody>${rows.map(([cl,rs])=>`<tr><td><strong>${esc(cl)}</strong></td><td>${unique(rs.map(r=>r.quiz_id)).length}</td><td>${rs.length}</td><td>${unique(rs.map(r=>String(r.nome||"").toLocaleLowerCase("it"))).length}</td><td><strong>${pct(average(rs))}</strong></td></tr>`).join("")}</tbody></table></div>`;}
@@ -511,6 +567,7 @@
       $("desktopSidebarToggle").setAttribute("title",collapsed?"Espandi barra laterale":"Riduci barra laterale");
       $("desktopSidebarToggle").textContent=collapsed?"⇥":"⇤";
     });
+    $("deleteSelectedResults").addEventListener("click",()=>deleteResults([...selectedResultIds]));
     $("topRefresh").addEventListener("click",async()=>{try{await loadAll();toast("Dati aggiornati.");}catch{}});
     $("refreshQuizzes").addEventListener("click",async()=>{try{await loadAll();toast("Elenco aggiornato.");}catch{}});
     ["quizSearch","quizClassFilter","quizStateFilter"].forEach(id=>$(id).addEventListener(id==="quizSearch"?"input":"change",renderQuizzes));
