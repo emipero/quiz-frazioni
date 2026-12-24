@@ -123,9 +123,9 @@
     .page-head h1{font-size:clamp(2.45rem,3.4vw,3.55rem);line-height:1.02;letter-spacing:-.055em}
     .page-head p{font-size:1.03rem;max-width:690px}
     .eyebrow{font-size:.73rem;letter-spacing:.2em}
-    .section:not(#page-overview)>.page-head{position:relative;padding:4px 150px 21px 0;border-bottom:1px solid #CFC7B7;margin-bottom:26px;min-height:116px;overflow:hidden}
-    .section:not(#page-overview)>.page-head:after{position:absolute;right:14px;top:-30px;width:132px;height:132px;display:grid;place-items:center;font-family:var(--serif);font-size:6.5rem;line-height:1;color:var(--brass);opacity:.62;border:1px solid #D5B76A;transform:rotate(12deg);pointer-events:none}
-    #page-quizzes>.page-head:after{content:"▦"}#page-create>.page-head:after{content:"＋"}#page-questions>.page-head:after{content:"∠"}#page-classes>.page-head:after{content:"▤"}#page-analytics>.page-head:after{content:"∿"}#page-students>.page-head:after{content:"◉"}#page-results>.page-head:after{content:"≡"}
+    .section:not(#page-overview)>.page-head{position:relative;padding:4px 150px 21px 0;border-bottom:1px solid #CFC7B7;margin-bottom:26px;min-height:116px;overflow:visible;isolation:isolate}
+    .section:not(#page-overview)>.page-head:after{position:absolute;right:14px;top:-58px;width:164px;height:164px;display:grid;place-items:center;font-family:Georgia,"Times New Roman",serif;font-size:8rem;font-style:italic;font-weight:500;line-height:1;color:var(--brass);opacity:.34;border:1px solid #BFCBD5;transform:rotate(12deg);pointer-events:none;z-index:0}
+    #page-quizzes>.page-head:after{content:"∑"}#page-create>.page-head:after{content:"π"}#page-questions>.page-head:after{content:"√"}#page-classes>.page-head:after{content:"Δ"}#page-analytics>.page-head:after{content:"∫"}#page-students>.page-head:after{content:"∞"}#page-results>.page-head:after{content:"∂"}
     #page-overview>.page-head{min-height:205px;padding:30px 34px 29px;background:#E7E2D5;border:1px solid #D1C8B6;border-left:5px solid var(--terracotta);margin-bottom:0}
     #page-overview>.page-head:before{content:"01 / QUADRO GENERALE";position:absolute;right:35px;bottom:17px;font-size:.67rem;font-weight:800;letter-spacing:.18em;color:#8A8D7E}
     #page-overview>.page-head:after{content:"∑";right:11%;top:-48px;font-size:270px;opacity:.23}
@@ -160,8 +160,165 @@
     .login-card{position:relative;overflow:hidden}.login-card:after{content:"△  □  ○";position:absolute;right:20px;bottom:8px;font-family:var(--serif);font-size:2rem;color:#D5B76A;opacity:.55;letter-spacing:.15em;pointer-events:none}
     .footer{font-size:.8rem;letter-spacing:.025em}
     @media(max-width:1100px){.content{padding:30px 24px 55px}.kpi{padding:20px 17px}.kpi-value{font-size:2.7rem}}
-    @media(max-width:760px){.content{padding:19px 14px 38px}.section:not(#page-overview)>.page-head{padding-right:92px;min-height:104px}.section:not(#page-overview)>.page-head:after{width:78px;height:78px;right:0;top:0;font-size:4rem}#page-overview>.page-head{padding:22px 20px;min-height:190px}#page-overview>.page-head:before{right:18px;font-size:.55rem}#page-overview>.page-head h1{font-size:2.8rem}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{min-height:138px;padding:17px 14px}.kpi-value{font-size:2.25rem}.panel-pad{padding:19px}.chart-area{height:230px}.quiz-grid{grid-template-columns:1fr}.page-head h1{font-size:2.25rem}}
+    @media(max-width:760px){.content{padding:19px 14px 38px}.section:not(#page-overview)>.page-head{padding-right:92px;min-height:104px;overflow:visible}.section:not(#page-overview)>.page-head:after{width:104px;height:104px;right:0;top:-28px;font-size:5rem}#page-overview>.page-head{padding:22px 20px;min-height:190px}#page-overview>.page-head:before{right:18px;font-size:.55rem}#page-overview>.page-head h1{font-size:2.8rem}.kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi{min-height:138px;padding:17px 14px}.kpi-value{font-size:2.25rem}.panel-pad{padding:19px}.chart-area{height:230px}.quiz-grid{grid-template-columns:1fr}.page-head h1{font-size:2.25rem}}
     @media(max-width:420px){.kpi-value{font-size:1.95rem}.kpi-top{font-size:.72rem}.page-head h1{font-size:2rem}}
+
+  
+    /* PALETTE ALLINEATA AL PORTALE STUDENTI — proporzioni e gerarchie preservate */
+    :root{
+      color-scheme:light;
+      --bg:#F2F7FB;
+      --sidebar:#06294D;
+      --panel:#FFFFFF;
+      --panel2:#EAF2F8;
+      --panel3:#DCE7F0;
+      --line:#DCE7F0;
+      --text:#102D4C;
+      --muted:#60758B;
+      --blue:#087FC4;
+      --cyan:#1599DF;
+      --green:#147A45;
+      --amber:#B98522;
+      --red:#A12C38;
+      --shadow:0 12px 34px rgba(8,48,82,.09);
+    }
+    html,body{background:var(--bg);color:var(--text)}
+    body{background-image:linear-gradient(rgba(7,59,104,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(7,59,104,.025) 1px,transparent 1px);background-size:36px 36px}
+    .sidebar{background:linear-gradient(180deg,#073B68 0%,#06294D 100%);border-right:1px solid #0B4777}
+    .brand-mark,.login-logo .brand-mark{background:linear-gradient(145deg,#1599DF,#087FC4);color:#FFFFFF;box-shadow:none}
+    .brand-name{color:#FFFFFF}
+    .brand-sub{color:#C5D8E8}
+    .nav-label{color:#A9C6DC}
+    .nav button{color:#DCEAF4}
+    .nav button .ico{background:#0B4777;color:#BFD9EA}
+    .nav button .nav-copy small{color:#B4CDE0}
+    .nav button:hover{background:#0B4777;border-color:#2A6A9A}
+    .nav button.active{background:linear-gradient(100deg,#087FC4,#0B5F98);border-color:#4BA7D8;color:#FFFFFF;box-shadow:inset 4px 0 #BFCBD5}
+    .nav button.active .ico{background:#FFFFFF;color:#087FC4}
+    .nav button.active .nav-copy small{color:#EAF5FC}
+    .nav button.active .nav-arrow{color:#FFFFFF}
+    .sidebar-bottom{border-color:#2C668F}
+    .avatar{background:#BFCBD5;color:#06294D}
+    .account-name{color:#FFFFFF}
+    .account-role{color:#C5D8E8}
+    .main{background:transparent}
+    .topbar{background:rgba(255,255,255,.94);border-bottom:1px solid #DCE7F0}
+    .breadcrumb{color:#60758B}
+    .breadcrumb strong{color:#102D4C}
+    .connection{color:#147A45;background:#E8F7EF;border:1px solid #B9DEC9}
+    .dot{background:#147A45;box-shadow:none}
+    .notice{border:1px solid #C8DCEB;border-left:4px solid #087FC4;background:#EAF3FA;color:#244B68}
+    .notice strong{color:#073B68}
+    #page-overview>.page-head{background:#E7F0F7;border-color:#D1E0EB;border-left-color:#087FC4}
+    #page-overview>.page-head:after{color:#087FC4;opacity:.13}
+    #page-overview>.page-head:before{color:#60758B}
+    .section:not(#page-overview)>.page-head{border-bottom-color:#DCE7F0}
+    .section:not(#page-overview)>.page-head:after{color:#087FC4;border-color:#BFCBD5;opacity:.30}
+    .eyebrow{color:#087FC4}
+    .page-head h1,.panel-head h2,.quiz-card h3,.kpi-value,.quiz-stat strong,.score{color:#102D4C}
+    .page-head p,.panel-head p{color:#60758B}
+    .kpi-grid{background:#FFFFFF;border-color:#DCE7F0}
+    .kpi{border-color:#DCE7F0}
+    .kpi:before{background:var(--kpi-accent,#087FC4)}
+    .kpi:nth-child(2){--kpi-accent:#1599DF}
+    .kpi:nth-child(3){--kpi-accent:#BFCBD5}
+    .kpi:nth-child(4){--kpi-accent:#147A45}
+    .kpi-top{color:#60758B}
+    .kpi-icon{background:#EAF2F8;color:#087FC4}
+    .kpi-foot{color:#60758B}
+    .panel{background:#FFFFFF;border-color:#DCE7F0;box-shadow:0 7px 22px rgba(8,48,82,.055)}
+    .panel-head{border-bottom-color:#E7EEF4}
+    .pill{background:#EAF2F8;color:#244B68;border-color:#C8DCEB}
+    .pill.live{background:#E8F7EF;color:#147A45;border-color:#B9DEC9}
+    .pill.draft{background:#FFF6E5;color:#8A641D;border-color:#E8D6A9}
+    .pill.archived{background:#EEF1F4;color:#60758B;border-color:#D5DEE6}
+    .chart-grid{stroke:#DCE7F0}
+    .chart-line{stroke:#087FC4}
+    .chart-fill{fill:#1599DF;opacity:.16}
+    .chart-point{fill:#1599DF;stroke:#FFFFFF}
+    .chart-label{fill:#60758B}
+    .empty-chart{color:#60758B;border-color:#C8DCEB}
+    .dist-row{color:#60758B}
+    .dist-row strong{color:#102D4C}
+    .dist-track{background:#EAF2F8}
+    .dist-fill,.dist-row:nth-child(3n+1) .dist-fill,.dist-row:nth-child(3n+2) .dist-fill{background:#087FC4}
+    .recent-item{border-color:#E7EEF4}
+    .recent-name{color:#102D4C}
+    .recent-meta{color:#60758B}
+    .score{color:#087FC4}
+    .toolbar{border-bottom-color:#DCE7F0}
+    .control,.field input,.field textarea,.field select,.option-line input{
+      border-color:#C8D8E5;background:#FFFFFF;color:#102D4C
+    }
+    .control:focus,.field input:focus,.field textarea:focus,.field select:focus,.option-line input:focus{
+      border-color:#087FC4;box-shadow:0 0 0 3px rgba(8,127,196,.13)
+    }
+    .control::placeholder{color:#8296A8}
+    .quiz-card{background:#FFFFFF;border-color:#DCE7F0;box-shadow:0 7px 20px rgba(8,48,82,.045)}
+    .quiz-card,.quiz-card:nth-child(3n+2),.quiz-card:nth-child(3n){border-top-color:#087FC4}
+    .quiz-card:nth-child(3n+2){border-top-color:#1599DF}
+    .quiz-card:nth-child(3n){border-top-color:#BFCBD5}
+    .quiz-card:hover{border-color:#87BBD9}
+    .quiz-meta,.quiz-stat{color:#60758B}
+    .quiz-stat strong{color:#102D4C}
+    .table-wrap{background:#FFFFFF;border-color:#DCE7F0}
+    th{background:#EAF2F8;color:#35566F}
+    th,td{border-color:#E7EEF4}
+    tbody tr:hover{background:#F2F7FB}
+    .empty{color:#60758B;border-color:#C8DCEB;background:#FFFFFF}
+    .field label{color:#244B68}
+    .question-card{background:#F7FAFC;border-color:#DCE7F0;border-left-color:#087FC4}
+    .question-card ol{color:#35566F}
+    .question-card .correct{color:#147A45}
+    .status{color:#A12C38}
+    .status.ok{color:#147A45}
+    .metric-inline,.muted-note{color:#60758B}
+    .login-wrap{background:var(--bg)}
+    .login-card{background:#FFFFFF;border-color:#DCE7F0;box-shadow:0 18px 50px rgba(8,48,82,.09)}
+    .login-card h1{color:#102D4C}
+    .login-card p{color:#60758B}
+    .login-card:after{color:#BFCBD5}
+    button{background:linear-gradient(135deg,#1599DF,#087FC4);color:#FFFFFF;box-shadow:0 6px 16px rgba(8,127,196,.16)}
+    button:hover{background:#087FC4}
+    .btn-secondary{background:#FFFFFF;color:#073B68;border-color:#BFCBD5;box-shadow:none}
+    .btn-secondary:hover{background:#EAF2F8;color:#06294D}
+    .btn-quiet{background:transparent;color:#DCEAF4;border:0;box-shadow:none}
+    .btn-quiet:hover{background:#0B4777;color:#FFFFFF}
+    .btn-danger{background:#FFF0F1;color:#A12C38;border:1px solid #E8BFC3;box-shadow:none}
+    .toast{background:#073B68;color:#FFFFFF;border-color:#0B5F98}
+    .toast.error{background:#FFF0F1;color:#A12C38;border-color:#E8BFC3}
+    .footer{color:#60758B;border-top-color:#DCE7F0}
+
+  
+    /* Decorazioni delle intestazioni: sempre sullo sfondo, mai sopra i controlli */
+    .section>.page-head{isolation:isolate}
+    .section>.page-head:after{z-index:0;pointer-events:none}
+    .section>.page-head>*{position:relative;z-index:1}
+    .section>.page-head .page-actions{position:relative;z-index:2}
+
+  
+    /* Sidebar desktop comprimibile: il contenuto si adatta alla larghezza disponibile */
+    .desktop-sidebar-toggle{display:inline-flex;align-items:center;justify-content:center;width:40px;min-width:40px;padding:8px;font-size:1.15rem}
+    @media(min-width:761px){
+      #appView .sidebar{transition:width .22s ease,padding .22s ease}
+      #appView .main{transition:margin-left .22s ease,width .22s ease}
+      #appView.sidebar-collapsed .sidebar{width:82px;padding-left:12px;padding-right:12px}
+      #appView.sidebar-collapsed .main{margin-left:82px}
+      #appView.sidebar-collapsed .brand{justify-content:center}
+      #appView.sidebar-collapsed .brand>div:last-child,
+      #appView.sidebar-collapsed .nav-label,
+      #appView.sidebar-collapsed .nav-copy,
+      #appView.sidebar-collapsed .nav-arrow,
+      #appView.sidebar-collapsed .sidebar-bottom .account>div,
+      #appView.sidebar-collapsed #logoutBtn{display:none!important}
+      #appView.sidebar-collapsed .brand-mark{margin:0 auto}
+      #appView.sidebar-collapsed .nav button{justify-content:center;padding:12px 8px}
+      #appView.sidebar-collapsed .nav button .ico{margin:0}
+      #appView.sidebar-collapsed .sidebar-bottom{padding:14px 0 0}
+      #appView.sidebar-collapsed .account{justify-content:center}
+      #appView.sidebar-collapsed .avatar{margin:0 auto}
+    }
+    @media(max-width:760px){.desktop-sidebar-toggle{display:none!important}}
 
   </style>
 </head>
@@ -197,9 +354,8 @@
     </aside>
 
     <main class="main">
-      <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button id="mobileMenu" class="btn-secondary mobile-menu" type="button" aria-label="Apri menu">☰</button><div class="breadcrumb">Quiz Matematica <span style="color:#536783"> / </span> <strong id="breadcrumbCurrent">Panoramica</strong></div></div><div class="top-actions"><div class="connection">Cloudflare API</div><button id="topRefresh" class="btn-secondary" type="button">↻ Aggiorna</button></div></header>
+      <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button id="mobileMenu" class="btn-secondary mobile-menu" type="button" aria-label="Apri menu">☰</button><button id="desktopSidebarToggle" class="btn-secondary desktop-sidebar-toggle" type="button" aria-label="Riduci barra laterale" aria-expanded="true" title="Riduci barra laterale">⇤</button><div class="breadcrumb">Quiz Matematica <span style="color:#536783"> / </span> <strong id="breadcrumbCurrent">Panoramica</strong></div></div><div class="top-actions"><div class="connection">Cloudflare API</div><button id="topRefresh" class="btn-secondary" type="button">↻ Aggiorna</button></div></header>
       <div class="content">
-        <div class="notice"><strong>Nota operativa:</strong> i quiz possono essere impostati come pubblicati, ma la pubblicazione non li rende ancora accessibili agli studenti. Il collegamento al frontend studenti è ancora da completare.</div>
 
         <section id="page-overview" class="section active">
           <div class="page-head"><div><div class="eyebrow">Dashboard</div><h1>Panoramica</h1><p>Una visione d'insieme delle attività e dei risultati dei tuoi quiz.</p></div><div class="page-actions"><button class="btn-secondary" data-go="results" type="button">Vedi risultati</button><button data-go="create" type="button">＋ Crea nuovo quiz</button></div></div>
@@ -348,6 +504,13 @@
     document.querySelectorAll(".nav button[data-page]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.page)));
     document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
     $("mobileMenu").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
+    $("desktopSidebarToggle").addEventListener("click",()=>{
+      const collapsed=$("appView").classList.toggle("sidebar-collapsed");
+      $("desktopSidebarToggle").setAttribute("aria-expanded",String(!collapsed));
+      $("desktopSidebarToggle").setAttribute("aria-label",collapsed?"Espandi barra laterale":"Riduci barra laterale");
+      $("desktopSidebarToggle").setAttribute("title",collapsed?"Espandi barra laterale":"Riduci barra laterale");
+      $("desktopSidebarToggle").textContent=collapsed?"⇥":"⇤";
+    });
     $("topRefresh").addEventListener("click",async()=>{try{await loadAll();toast("Dati aggiornati.");}catch{}});
     $("refreshQuizzes").addEventListener("click",async()=>{try{await loadAll();toast("Elenco aggiornato.");}catch{}});
     ["quizSearch","quizClassFilter","quizStateFilter"].forEach(id=>$(id).addEventListener(id==="quizSearch"?"input":"change",renderQuizzes));
