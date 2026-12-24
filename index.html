@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#073B68">
-<meta name="description" content="Quiz Matematica: scegli una prova, mettiti alla prova e scopri quanto hai imparato.">
-<title>Quiz Matematica · Impara, allenati, migliora</title>
+<meta name="description" content="Quiz Matematica è uno spazio didattico indipendente per esercitarsi, ragionare e consolidare le conoscenze matematiche.">
+<title>Quiz Matematica · La matematica si impara facendo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
@@ -74,7 +74,8 @@ main{width:min(1320px,calc(100% - 64px));margin:46px auto 72px}
 .status-message.error:before{background:#C94B58;box-shadow:0 0 0 5px #FBE1E4}
 .site-footer{border-top:1px solid var(--line);background:#fff;padding:24px 5%;color:#71859A;font-size:12px}
 .footer-inner{max-width:1320px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.footer-brand{font-weight:800;color:var(--navy)}
+.footer-brand{font-weight:800;color:var(--navy);letter-spacing:.04em}
+.footer-copy{white-space:nowrap}
 @media(max-width:760px){
  .site-header{height:76px;padding:0 22px}.brand-mark{width:45px;height:45px;flex-basis:45px}.brand-name{font-size:19px}.brand-divider{height:31px}.header-label{padding:9px 12px;font-size:11px}
  .hero{width:calc(100% - 28px);margin-top:14px;min-height:350px;border-radius:19px}.hero-inner{min-height:350px;padding:43px 27px}.hero-copy{max-width:520px}.hero-art{width:85%;height:72%;right:-20%;top:30%;opacity:.42}.hero h1{max-width:530px}.hero p{max-width:460px}
@@ -156,8 +157,8 @@ main{margin:28px auto 52px}
   <div class="hero-inner">
     <div class="hero-copy">
       <div class="hero-kicker">Il tuo spazio per imparare</div>
-      <h1 id="hero-title">La matematica,<br>alla tua portata.</h1>
-      <p>Mettiti alla prova. Allenati. Migliora. Scegli un quiz e scopri fin dove puoi arrivare.</p>
+      <h1 id="hero-title">La matematica si impara facendo.</h1>
+      <p>Mettiti alla prova, ragiona e consolida le tue conoscenze. Scegli un quiz e comincia.</p>
       <a class="hero-cta" href="#catalogo">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.8c0-1.1 1.2-1.8 2.2-1.2l9.1 5.5c1 .6 1 2.1 0 2.7l-9.1 5.5C9.2 18.9 8 18.2 8 17.1V5.8Z"/></svg>
         Scopri i quiz
@@ -191,7 +192,13 @@ main{margin:28px auto 52px}
     <div class="status-message">Caricamento dei quiz...</div>
   </div>
 </main>
-<footer class="site-footer"><div class="footer-inner"><span class="footer-brand">QUIZ MATEMATICA</span><span>Piattaforma didattica · Allenati, impara, migliora.</span></div></footer>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span class="footer-brand">QUIZ MATEMATICA</span>
+    <span>Un progetto didattico indipendente</span>
+    <span class="footer-copy">© 2026 · Tutti i diritti riservati</span>
+  </div>
+</footer>
 <script>
 "use strict";
 const API_URL="https://quiz-api.basketnotes.workers.dev";
