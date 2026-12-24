@@ -330,6 +330,23 @@
     #deleteSelectedResults{white-space:nowrap}
     @media(max-width:760px){#deleteSelectedResults{font-size:.75rem;padding:8px 10px}}
 
+    /* Gauge interattivi statistiche */
+    .gauge-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:18px 0}
+    .gauge-card{border:1px solid #DCE7F0;border-radius:16px;background:#fff;padding:17px;text-align:center;min-width:0}
+    .gauge-button{display:block;width:100%;padding:8px 6px;background:transparent!important;color:#102D4C!important;border:0!important;box-shadow:none!important;transform:none!important}
+    .gauge-button:hover{background:#F2F7FB!important;transform:none!important}
+    .gauge-title{font-size:.78rem;font-weight:800;color:#35566F;margin-bottom:12px}
+    .gauge{--value:0;--gauge-color:#087FC4;width:142px;height:142px;max-width:100%;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(from -90deg,var(--gauge-color) calc(var(--value)*1%),#EAF2F8 0);}
+    .gauge:before{content:"";position:absolute;inset:12px;border-radius:50%;background:#fff}
+    .gauge-value{position:relative;z-index:1;font-size:1.55rem;font-weight:850;letter-spacing:-.04em;color:#102D4C;font-variant-numeric:tabular-nums}
+    .gauge-caption{font-size:.7rem;color:#60758B;line-height:1.4}
+    .gauge-detail{margin:0 0 18px;padding:13px 16px;border:1px solid #C8DCEB;border-radius:12px;background:#F7FAFC;color:#35566F;font-size:.82rem;line-height:1.5}
+    .student-row{cursor:pointer}.student-row:focus{outline:2px solid #087FC4;outline-offset:-2px}
+    .student-detail{margin-top:16px;padding:18px;border:1px solid #C8DCEB;border-radius:14px;background:#F7FAFC}
+    .student-detail h3{margin:0 0 5px;color:#102D4C}.student-detail p{margin:0 0 12px;color:#60758B;font-size:.8rem}
+    @media(max-width:900px){.gauge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.gauge-grid{grid-template-columns:1fr}.gauge{width:128px;height:128px}}
+
   </style>
 </head>
 <body>
@@ -411,6 +428,12 @@
           <div class="page-head"><div><div class="eyebrow">Analisi didattica</div><h1>Statistiche</h1><p>Analizza i risultati complessivi, per classe e per quiz.</p></div><div class="page-actions"><button id="exportAnalytics" class="btn-secondary" type="button">↓ Esporta CSV</button></div></div>
           <div class="filter-row"><select id="analyticsClass" class="control"><option value="">Tutte le classi</option></select><select id="analyticsQuiz" class="control"><option value="">Tutti i quiz</option></select><select id="analyticsPeriod" class="control"><option value="all">Tutto il periodo</option><option value="30">Ultimi 30 giorni</option><option value="90">Ultimi 90 giorni</option><option value="365">Ultimi 12 mesi</option></select></div>
           <div class="kpi-grid"><article class="kpi"><div class="kpi-top">Tentativi filtrati</div><div id="analyticsAttempts" class="kpi-value">—</div><div class="kpi-foot">Consegne nel filtro selezionato</div></article><article class="kpi"><div class="kpi-top">Media percentuale</div><div id="analyticsAverage" class="kpi-value">—</div><div class="kpi-foot">Media dei punteggi</div></article><article class="kpi"><div class="kpi-top">Mediana</div><div id="analyticsMedian" class="kpi-value">—</div><div class="kpi-foot">Valore centrale dei risultati</div></article><article class="kpi"><div class="kpi-top">Esiti ≥ 60%</div><div id="analyticsPass" class="kpi-value">—</div><div class="kpi-foot">Quota dei tentativi almeno sufficienti</div></article></div>
+          <div class="gauge-grid" aria-label="Indicatori percentuali interattivi">
+            <article class="gauge-card"><button class="gauge-button" type="button" data-gauge="average" aria-controls="gaugeDetail"><div class="gauge-title">Media percentuale</div><div class="gauge" id="gaugeAverage" style="--value:0"><div class="gauge-value" id="gaugeAverageValue">—</div></div><div class="gauge-caption">Media di tutti i tentativi filtrati · seleziona per i dettagli</div></button></article>
+            <article class="gauge-card"><button class="gauge-button" type="button" data-gauge="pass" aria-controls="gaugeDetail"><div class="gauge-title">Esiti sufficienti · ≥ 60%</div><div class="gauge" id="gaugePass" style="--value:0;--gauge-color:#147A45"><div class="gauge-value" id="gaugePassValue">—</div></div><div class="gauge-caption">Quota dei tentativi con almeno il 60% · seleziona per i dettagli</div></button></article>
+            <article class="gauge-card"><button class="gauge-button" type="button" data-gauge="excellent" aria-controls="gaugeDetail"><div class="gauge-title">Risultati eccellenti · ≥ 80%</div><div class="gauge" id="gaugeExcellent" style="--value:0;--gauge-color:#1599DF"><div class="gauge-value" id="gaugeExcellentValue">—</div></div><div class="gauge-caption">Quota dei tentativi con almeno l'80% · seleziona per i dettagli</div></button></article>
+          </div>
+          <div id="gaugeDetail" class="gauge-detail hidden" aria-live="polite"></div>
           <div class="dashboard-grid"><article class="panel panel-pad"><div class="panel-head"><div><h2>Distribuzione dei punteggi</h2><p>Risultati per fascia percentuale</p></div></div><div id="analyticsDistribution" class="distribution"></div></article><article class="panel panel-pad"><div class="panel-head"><div><h2>Confronto per quiz</h2><p>Media percentuale per quiz</p></div></div><div id="quizComparison" class="distribution"></div></article></div>
           <p class="muted-note">Le statistiche sono calcolate nel browser a partire dai record restituiti da GET /dashboard. Non sono disponibili le risposte date alle singole domande: non è quindi possibile calcolare gli errori più frequenti.</p>
         </section>
@@ -446,6 +469,7 @@
     let results = [];
     const selectedResultIds = new Set();
     let selectedQuiz = null;
+    let selectedStudentKey = null;
     let toastTimer;
     const $ = id => document.getElementById(id);
     const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
@@ -545,10 +569,41 @@
       }
     }
     function groupStudents(){const map=new Map();results.forEach(r=>{const key=String(r.nome||"Senza nome").trim().toLocaleLowerCase("it");if(!map.has(key))map.set(key,{nome:String(r.nome||"Senza nome").trim(),rows:[]});map.get(key).rows.push(r);});return [...map.values()].map(s=>({...s,media:average(s.rows),last:s.rows.map(r=>new Date(r.data_consegna)).filter(d=>!Number.isNaN(d.getTime())).sort((a,b)=>b-a)[0]||null})).sort((a,b)=>a.nome.localeCompare(b.nome,"it"));}
-    function renderStudents(){const query=($("studentSearch")?.value||"").trim().toLocaleLowerCase("it");const rows=groupStudents().filter(s=>!query||s.nome.toLocaleLowerCase("it").includes(query));const host=$("studentsTable");if(!rows.length){host.innerHTML='<div class="empty">Nessuno studente trovato.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Studente</th><th>Quiz svolti</th><th>Tentativi</th><th>Media</th><th>Ultima consegna</th></tr></thead><tbody>${rows.map(s=>`<tr><td><strong>${esc(s.nome)}</strong></td><td>${unique(s.rows.map(r=>r.quiz_id||r.quiz_titolo||"storico")).length}</td><td>${s.rows.length}</td><td><strong>${pct(s.media)}</strong></td><td>${s.last?s.last.toLocaleString("it-IT"):"—"}</td></tr>`).join("")}</tbody></table></div>`;}
+    function renderStudents(){const query=($("studentSearch")?.value||"").trim().toLocaleLowerCase("it");const rows=groupStudents().filter(s=>!query||s.nome.toLocaleLowerCase("it").includes(query));const host=$("studentsTable");if(!rows.length){host.innerHTML='<div class="empty">Nessuno studente trovato.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Studente</th><th>Quiz svolti</th><th>Tentativi</th><th>Media</th><th>Ultima consegna</th><th>Dettaglio</th></tr></thead><tbody>${rows.map(s=>{const key=s.nome.toLocaleLowerCase("it");return `<tr class="student-row" data-student-key="${esc(key)}" tabindex="0"><td><strong>${esc(s.nome)}</strong></td><td>${unique(s.rows.map(r=>r.quiz_id||r.quiz_titolo||"storico")).length}</td><td>${s.rows.length}</td><td><strong>${pct(s.media)}</strong></td><td>${s.last?s.last.toLocaleString("it-IT"):"—"}</td><td><button class="btn-secondary" type="button" data-student-open="${esc(key)}">Apri storico →</button></td></tr>`;}).join("")}</tbody></table></div><div id="studentDetailHost"></div>`;if(selectedStudentKey&&rows.some(s=>s.nome.toLocaleLowerCase("it")===selectedStudentKey))renderStudentDetail(selectedStudentKey);}
+    function renderStudentDetail(key){const student=groupStudents().find(s=>s.nome.toLocaleLowerCase("it")===key);const host=$("studentDetailHost");if(!student||!host)return;const ordered=[...student.rows].sort((a,b)=>new Date(b.data_consegna)-new Date(a.data_consegna));host.innerHTML=`<article class="student-detail"><h3>${esc(student.nome)}</h3><p>${student.rows.length} tentativi · media ${pct(student.media)} · ultimo risultato ${student.last?student.last.toLocaleString("it-IT"):"—"}</p><div class="table-wrap"><table><thead><tr><th>Data</th><th>Quiz</th><th>Classe</th><th>Punteggio</th><th>Percentuale</th></tr></thead><tbody>${ordered.map(r=>`<tr><td>${fmtDate(r.data_consegna)}</td><td>${esc(r.quiz_titolo||"Quiz storico / non associato")}</td><td>${esc(r.quiz_classe||"—")}</td><td>${esc(r.punteggio)} / ${esc(r.totale)}</td><td><strong>${pct(Number(r.percentuale))}</strong></td></tr>`).join("")}</tbody></table></div></article>`;}
     function renderClasses(){const map=new Map();results.forEach(r=>{const cl=r.quiz_classe||"Non associata";if(!map.has(cl))map.set(cl,[]);map.get(cl).push(r);});const host=$("classesTable");const rows=[...map.entries()].sort((a,b)=>a[0].localeCompare(b[0],"it"));if(!rows.length){host.innerHTML='<div class="empty">Non ci sono ancora risultati associati a classi.</div>';return;}host.innerHTML=`<div class="table-wrap"><table><thead><tr><th>Classe</th><th>Quiz associati</th><th>Tentativi</th><th>Studenti</th><th>Media risultati</th></tr></thead><tbody>${rows.map(([cl,rs])=>`<tr><td><strong>${esc(cl)}</strong></td><td>${unique(rs.map(r=>r.quiz_id)).length}</td><td>${rs.length}</td><td>${unique(rs.map(r=>String(r.nome||"").toLocaleLowerCase("it"))).length}</td><td><strong>${pct(average(rs))}</strong></td></tr>`).join("")}</tbody></table></div>`;}
     function median(values){if(!values.length)return 0;const a=[...values].sort((x,y)=>x-y),m=Math.floor(a.length/2);return a.length%2?a[m]:(a[m-1]+a[m])/2;}
-    function renderAnalytics(){let rows=[...results];const cl=$("analyticsClass").value,quiz=$("analyticsQuiz").value,period=$("analyticsPeriod").value;if(cl)rows=rows.filter(r=>r.quiz_classe===cl);if(quiz)rows=rows.filter(r=>r.quiz_id===quiz);if(period!=="all")rows=rows.filter(r=>{const d=new Date(r.data_consegna);return !Number.isNaN(d.getTime())&&Date.now()-d.getTime()<=Number(period)*86400000;});const values=rows.map(r=>Number(r.percentuale)).filter(Number.isFinite);$("analyticsAttempts").textContent=rows.length;$("analyticsAverage").textContent=rows.length?pct(average(rows)):"—";$("analyticsMedian").textContent=values.length?pct(median(values)):"—";$("analyticsPass").textContent=rows.length?pct(rows.filter(r=>Number(r.percentuale)>=60).length/rows.length*100):"—";renderDistribution("analyticsDistribution",rows);const groups=new Map();rows.forEach(r=>{const name=r.quiz_titolo||"Quiz storico / non associato";if(!groups.has(name))groups.set(name,[]);groups.get(name).push(r);});const entries=[...groups.entries()].sort((a,b)=>average(b[1])-average(a[1]));const host=$("quizComparison");if(!entries.length){host.innerHTML='<div class="empty">Nessun dato disponibile.</div>';return;}host.innerHTML=entries.slice(0,8).map(([name,rs])=>`<div class="dist-row" style="grid-template-columns:minmax(80px,1.3fr) 1fr 45px"><span title="${esc(name)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span><div class="dist-track"><div class="dist-fill" style="width:${Math.max(0,Math.min(100,average(rs)))}%"></div></div><strong>${pct(average(rs))}</strong></div>`).join("");}
+    function renderAnalytics(){
+      let rows=[...results];
+      const cl=$("analyticsClass").value,quiz=$("analyticsQuiz").value,period=$("analyticsPeriod").value;
+      if(cl)rows=rows.filter(r=>r.quiz_classe===cl);
+      if(quiz)rows=rows.filter(r=>r.quiz_id===quiz);
+      if(period!=="all")rows=rows.filter(r=>{const d=new Date(r.data_consegna);return !Number.isNaN(d.getTime())&&Date.now()-d.getTime()<=Number(period)*86400000;});
+      const values=rows.map(r=>Number(r.percentuale)).filter(Number.isFinite);
+      const avg=values.length?values.reduce((a,b)=>a+b,0)/values.length:0;
+      const pass=values.length?values.filter(v=>v>=60).length/values.length*100:0;
+      const excellent=values.length?values.filter(v=>v>=80).length/values.length*100:0;
+      $("analyticsAttempts").textContent=rows.length;
+      $("analyticsAverage").textContent=rows.length?pct(avg):"—";
+      $("analyticsMedian").textContent=values.length?pct(median(values)):"—";
+      $("analyticsPass").textContent=rows.length?pct(pass):"—";
+      const setGauge=(id,value)=>{$(id).style.setProperty("--value",String(Math.max(0,Math.min(100,value))));$(id+"Value").textContent=values.length?pct(value):"—";};
+      setGauge("gaugeAverage",avg);setGauge("gaugePass",pass);setGauge("gaugeExcellent",excellent);
+      renderDistribution("analyticsDistribution",rows);
+      const groups=new Map();rows.forEach(r=>{const name=r.quiz_titolo||"Quiz storico / non associato";if(!groups.has(name))groups.set(name,[]);groups.get(name).push(r);});
+      const entries=[...groups.entries()].sort((a,b)=>average(b[1])-average(a[1]));const host=$("quizComparison");
+      if(!entries.length){host.innerHTML='<div class="empty">Nessun dato disponibile.</div>';}
+      else host.innerHTML=entries.slice(0,8).map(([name,rs])=>`<div class="dist-row" style="grid-template-columns:minmax(80px,1.3fr) 1fr 45px"><span title="${esc(name)}" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(name)}</span><div class="dist-track"><div class="dist-fill" style="width:${Math.max(0,Math.min(100,average(rs)))}%"></div></div><strong>${pct(average(rs))}</strong></div>`).join("");
+      const detail=$("gaugeDetail");
+      if(!values.length){detail.classList.add("hidden");detail.textContent="";}
+      else if(!detail.classList.contains("hidden"))renderGaugeDetail(detail.dataset.metric,rows,detail);
+    }
+    function renderGaugeDetail(metric,rows,host=$("gaugeDetail")){
+      const values=rows.map(r=>Number(r.percentuale)).filter(Number.isFinite);
+      const config={average:{label:"Media percentuale",count:values.length,value:values.length?values.reduce((a,b)=>a+b,0)/values.length:0,match:()=>true,explain:"Media aritmetica delle percentuali dei tentativi filtrati."},pass:{label:"Esiti sufficienti (≥ 60%)",count:values.filter(v=>v>=60).length,value:values.length?values.filter(v=>v>=60).length/values.length*100:0,match:v=>v>=60,explain:"Numero di tentativi con percentuale pari o superiore al 60%."},excellent:{label:"Risultati eccellenti (≥ 80%)",count:values.filter(v=>v>=80).length,value:values.length?values.filter(v=>v>=80).length/values.length*100:0,match:v=>v>=80,explain:"Numero di tentativi con percentuale pari o superiore all'80%."}}[metric];
+      if(!config){host.classList.add("hidden");return;}
+      const total=values.length;host.dataset.metric=metric;host.innerHTML=`<strong>${config.label}: ${pct(config.value)}</strong><br>${config.count} tentativi su ${total}. ${config.explain}`;host.classList.remove("hidden");
+    }
     function csvCell(value){const s=String(value??"");return `"${s.replace(/"/g,'""')}"`;}
     function downloadCSV(filename,headers,rows){const content="\uFEFF"+[headers,...rows].map(row=>row.map(csvCell).join(";")).join("\r\n");const blob=new Blob([content],{type:"text/csv;charset=utf-8;"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);}
     function exportResults(){downloadCSV("quiz-matematica-risultati.csv",["Studente","Quiz","Classe","Punteggio","Totale","Percentuale","Data consegna"],getFilteredResults("result").map(r=>[r.nome,r.quiz_titolo||"Quiz storico / non associato",r.quiz_classe||"",r.punteggio,r.totale,r.percentuale,r.data_consegna]));}
@@ -581,6 +636,9 @@
     ["resultSearch","resultClassFilter","resultQuizFilter","resultPeriod"].forEach(id=>$(id).addEventListener(id==="resultSearch"?"input":"change",renderResults));
     ["analyticsClass","analyticsQuiz","analyticsPeriod"].forEach(id=>$(id).addEventListener("change",renderAnalytics));
     $("studentSearch").addEventListener("input",renderStudents);
+    $("studentsTable").addEventListener("click",e=>{const b=e.target.closest("[data-student-open]");const row=e.target.closest("[data-student-key]");const key=b?.dataset.studentOpen||row?.dataset.studentKey;if(!key)return;selectedStudentKey=key;renderStudents();});
+    $("studentsTable").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const row=e.target.closest("tr[data-student-key]");if(!row)return;e.preventDefault();selectedStudentKey=row.dataset.studentKey;renderStudents();});
+    document.querySelectorAll("[data-gauge]").forEach(b=>b.addEventListener("click",()=>{const detail=$("gaugeDetail");renderGaugeDetail(b.dataset.gauge,(()=>{let rows=[...results];const cl=$("analyticsClass").value,quiz=$("analyticsQuiz").value,period=$("analyticsPeriod").value;if(cl)rows=rows.filter(r=>r.quiz_classe===cl);if(quiz)rows=rows.filter(r=>r.quiz_id===quiz);if(period!=="all")rows=rows.filter(r=>{const d=new Date(r.data_consegna);return !Number.isNaN(d.getTime())&&Date.now()-d.getTime()<=Number(period)*86400000;});return rows;})(),detail);}));
     $("exportResults").addEventListener("click",exportResults);$("exportStudents").addEventListener("click",exportStudents);$("exportAnalytics").addEventListener("click",exportAnalytics);
     renderOptionInputs(["","","",""]);
     if(token){showApp();loadAll().then(()=>go("overview")).catch(()=>{});}else showLogin();
