@@ -45,7 +45,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8
 .question-text{font-weight:800;color:var(--deep);line-height:1.55;margin-bottom:17px;white-space:pre-wrap;font-size:17px}
 .option{display:flex;align-items:flex-start;gap:11px;padding:13px 14px;margin:9px 0;border:1px solid var(--line);border-radius:11px;cursor:pointer;line-height:1.5;font-weight:500;color:#29445E;background:#FCFDFE;transition:background .16s,border-color .16s}
 .option:hover{background:#F2F8FC;border-color:#A9CFE5}.option input{margin-top:4px;flex:0 0 auto;accent-color:var(--blue)}
-.option.correct{border-color:#8FD0AA;background:var(--green-bg);color:#145B36}.option.incorrect{border-color:#E9AAB0;background:var(--red-bg);color:#8F2933}
+.option.correct{border-color:#8FD0AA;background:var(--green-bg);color:#145B36}.option.incorrect{border-color:#E9AAB0;background:var(--red-bg);color:#8F2933}.option.partial{border-color:#E8C77A;background:#FFF7E5;color:#80520A}.review-score{margin:10px 0 0;padding:2px 0;font-weight:600}.review-score.correct{color:var(--green)}.review-score.incorrect{color:var(--red)}.review-score.partial{color:#94600B}
 .explanation{margin-top:12px;padding:14px 15px;border-radius:10px;background:#F1F6FA;color:#35516A;line-height:1.6;white-space:pre-wrap;border-left:3px solid #8CBBD8}
 .score{font-family:Manrope,sans-serif;font-size:clamp(38px,8vw,56px);font-weight:800;letter-spacing:-.055em;color:var(--navy);margin:13px 0 4px}
 .score-caption{color:var(--muted);margin:0 0 20px;font-weight:600}
@@ -215,9 +215,18 @@ function renderReview(items){
   const text=document.createElement("div");text.className="question-text";text.textContent=q.testo;
   const student=document.createElement("div");student.className="option";student.textContent=`La tua risposta: ${answerText(q,q.risposta_studente)}`;
   const solution=document.createElement("div");solution.className="option correct";solution.textContent=`Soluzione: ${solutionText(q)}`;
+  let outcome="";
+  if(q.valutazione){
+   const raw=String(q.valutazione.esito||"").toLowerCase();
+   const obtained=Number(q.valutazione.punteggio_ottenuto),maximum=Number(q.valutazione.punteggio_massimo);
+   if(/parzial|partial/.test(raw)||(Number.isFinite(obtained)&&Number.isFinite(maximum)&&obtained>0&&obtained<maximum))outcome="partial";
+   else if(/errat|incorrect|sbagliat/.test(raw)||(Number.isFinite(obtained)&&Number.isFinite(maximum)&&obtained<maximum))outcome="incorrect";
+   else if(/corrett|correct/.test(raw)||(Number.isFinite(obtained)&&Number.isFinite(maximum)&&obtained>=maximum))outcome="correct";
+  }
+  if(outcome){student.classList.add(outcome);}
   card.append(number,text,student,solution);
   if(q.spiegazione){const explanation=document.createElement("div");explanation.className="explanation";explanation.textContent=`Spiegazione: ${q.spiegazione}`;card.append(explanation);}
-  if(q.valutazione){const score=document.createElement("p");score.className="quiz-meta";score.textContent=`Punteggio: ${q.valutazione.punteggio_ottenuto} / ${q.valutazione.punteggio_massimo} · ${q.valutazione.esito||""}`;card.append(score);}
+  if(q.valutazione){const score=document.createElement("p");score.className=`review-score ${outcome}`.trim();score.textContent=`Punteggio: ${q.valutazione.punteggio_ottenuto} / ${q.valutazione.punteggio_massimo} · ${q.valutazione.esito||""}`;card.append(score);}
   reviewContainer.append(card);
  });
 }
