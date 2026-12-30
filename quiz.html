@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--navy:#073B68;--deep:#06294D;--blue:#087FC4;--bright:#1599DF;--ice:#F2F7FB;--ink:#102D4C;--muted:#60758B;--line:#DCE7F0;--green:#147A45;--green-bg:#E8F7EF;--red:#A12C38;--red-bg:#FFF0F1;--shadow:0 14px 38px rgba(8,48,82,.09);font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{color-scheme:light;--navy:#073B68;--deep:#06294D;--blue:#087FC4;--bright:#1599DF;--ice:#F2F7FB;--ink:#102D4C;--muted:#60758B;--line:#DCE7F0;--green:#147A45;--green-bg:#E8F7EF;--red:#C6283A;--red-bg:#FFF0F1;--shadow:0 14px 38px rgba(8,48,82,.09);font-family:"DM Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:linear-gradient(180deg,#fff 0%,var(--ice) 100%);color:var(--ink)}
 button,input{font:inherit}
@@ -20,9 +20,9 @@ button,input{font:inherit}
 main{width:min(100% - 36px,850px);margin:38px auto 52px;flex:1}
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(23px,4vw,38px);box-shadow:var(--shadow)}
 .eyebrow{display:flex;align-items:center;gap:9px;color:var(--blue);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.14em}
-.eyebrow:before{content:"";width:22px;height:2px;border-radius:3px;background:var(--bright)}
+.eyebrow:before{content:none}
 .eyebrow.in-progress,.eyebrow.delivered{color:var(--blue)}
-.eyebrow.in-progress:before,.eyebrow.delivered:before{background:var(--bright)}
+.eyebrow.in-progress:before,.eyebrow.delivered:before{content:none}
 .state-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;color:currentColor}
 .state-icon svg{display:block;width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 h1{font-family:Manrope,sans-serif;color:var(--deep);font-size:clamp(27px,4vw,37px);letter-spacing:-.05em;line-height:1.15;margin:12px 0 11px}
@@ -269,7 +269,7 @@ showSolutionsButton.addEventListener("click",async()=>{
  try{
   const response=await fetch(`${API_URL}/public/attempts/${encodeURIComponent(attemptId)}/result`),data=await leggiRisposta(response);
   if(!data.success||!Array.isArray(data.domande))throw new Error("Il server non ha restituito le soluzioni.");
-  renderReview(data.domande);solutionsLoaded=true;mostraMessaggio(resultStatus,"Soluzioni caricate correttamente.","success");showSolutionsButton.classList.add("hidden");
+  renderReview(data.domande);solutionsLoaded=true;resultStatus.className="notice hidden";resultStatus.textContent="";showSolutionsButton.classList.add("hidden");
  }catch(error){mostraMessaggio(resultStatus,error.message||"Non è stato possibile caricare le soluzioni.","error");showSolutionsButton.disabled=false;showSolutionsButton.textContent="Riprova a visualizzare le soluzioni";}
 });
 if(!quizId){studentForm.hidden=true;mostraMessaggio(statusBox,"ID del quiz mancante o non valido. Torna al catalogo e seleziona una prova.","error");continueButton.disabled=true;}
