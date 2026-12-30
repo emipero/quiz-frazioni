@@ -21,6 +21,8 @@ main{width:min(100% - 36px,850px);margin:38px auto 52px;flex:1}
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(23px,4vw,38px);box-shadow:var(--shadow)}
 .eyebrow{display:flex;align-items:center;gap:9px;color:var(--blue);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.14em}
 .eyebrow:before{content:"";width:22px;height:2px;border-radius:3px;background:var(--bright)}
+.eyebrow.in-progress{color:var(--blue)}.eyebrow.in-progress:before{background:var(--bright)}
+.eyebrow.delivered{color:#287B72}.eyebrow.delivered:before{background:#36A394}
 h1{font-family:Manrope,sans-serif;color:var(--deep);font-size:clamp(27px,4vw,37px);letter-spacing:-.05em;line-height:1.15;margin:12px 0 11px}
 h2{font-family:Manrope,sans-serif;color:var(--deep);letter-spacing:-.035em;margin-top:0}
 .intro{color:var(--muted);line-height:1.65;margin:0 0 27px;max-width:690px}
@@ -32,7 +34,7 @@ button{width:100%;border:0;border-radius:11px;padding:14px 19px;background:linea
 button:hover{filter:brightness(1.05);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
 input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8F6;outline-offset:3px}
 .notice{margin-top:20px;padding:14px 16px;border:1px solid #CDE4F3;border-radius:11px;background:#EFF8FD;color:#15577E;font-size:14px;line-height:1.55;overflow-wrap:anywhere}
-.error{border-color:#F0C9CD;background:var(--red-bg);color:var(--red)}.success{border-color:#BDE5CC;background:var(--green-bg);color:var(--green)}.hidden{display:none!important}
+.error{border-color:#F0C9CD;background:var(--red-bg);color:var(--red)}.success{border-color:#BDE5CC;background:var(--green-bg);color:var(--green)}.delivery-notice{border-color:#C9E2EF;background:#EFF7FB;color:#245A78}.hidden{display:none!important}
 .back{display:inline-flex;align-items:center;gap:7px;margin-top:23px;color:var(--blue);text-decoration:none;font-weight:800;font-size:14px}.back:hover{text-decoration:underline}
 .site-footer{margin-top:auto;border-top:1px solid var(--line);background:#fff;text-align:center;color:#71859A;padding:22px 16px;font-size:12px}
 .quiz-meta{color:var(--muted);margin:6px 0 18px;line-height:1.5}
@@ -90,7 +92,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8
   <a class="back" href="/">← Torna al catalogo</a>
 </section>
 <section id="quizPanel" class="panel hidden">
-  <div class="eyebrow">Prova in corso</div><h1 id="quizTitle">Quiz</h1><p id="quizMeta" class="quiz-meta"></p>
+  <div class="eyebrow in-progress">Prova in corso</div><h1 id="quizTitle">Quiz</h1><p id="quizMeta" class="quiz-meta"></p>
   <div class="progress-shell">
     <div class="progress-top"><span>Avanzamento della prova</span><span id="progressText">0 domande completate</span></div>
     <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Avanzamento del quiz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
@@ -99,8 +101,8 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8
   <div id="quizStatus" class="notice hidden" role="status" aria-live="polite"></div>
 </section>
 <section id="resultPanel" class="panel hidden">
-  <div class="eyebrow">Prova consegnata</div><h1>Il tuo risultato</h1><div id="scoreValue" class="score"></div><p id="scoreCaption" class="score-caption"></p>
-  <div class="notice success">La prova è stata registrata correttamente. Puoi consultare le risposte corrette e le spiegazioni quando sei pronto.</div>
+  <div class="eyebrow delivered">Prova consegnata</div><h1>Il tuo risultato</h1><div id="scoreValue" class="score"></div><p id="scoreCaption" class="score-caption"></p>
+  <div class="notice delivery-notice">La prova è stata registrata correttamente. Puoi consultare le risposte corrette e le spiegazioni quando sei pronto.</div>
   <div class="actions"><button id="showSolutionsButton" type="button">Visualizza soluzioni <span aria-hidden="true">→</span></button></div>
   <div id="resultStatus" class="notice hidden" role="status" aria-live="polite"></div><div id="reviewContainer"></div>
   <a class="back" href="/">← Torna al catalogo</a>
