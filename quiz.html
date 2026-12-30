@@ -26,6 +26,7 @@ h2{font-family:Manrope,sans-serif;color:var(--deep);letter-spacing:-.035em;margi
 .intro{color:var(--muted);line-height:1.65;margin:0 0 27px;max-width:690px}
 .field{margin:18px 0}label{display:block;font-weight:700;margin-bottom:8px;color:var(--ink)}
 input[type=text]{width:100%;padding:14px 15px;border:1px solid #C8D7E3;border-radius:11px;background:#FBFDFF;color:var(--ink);font:inherit;transition:border-color .18s,box-shadow .18s}
+input[type=number],textarea,select{width:100%;padding:13px 14px;border:1px solid #C8D7E3;border-radius:11px;background:#FBFDFF;color:var(--ink);font:inherit}textarea{min-height:110px;resize:vertical}input[type=checkbox]{accent-color:var(--blue)}
 input[type=text]:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(21,153,223,.13)}
 button{width:100%;border:0;border-radius:11px;padding:14px 19px;background:linear-gradient(135deg,#1599DF,#087FC4);color:#fff;font:inherit;font-weight:800;cursor:pointer;margin-top:12px;box-shadow:0 8px 20px rgba(8,127,196,.2);transition:transform .18s,filter .18s}
 button:hover{filter:brightness(1.05);transform:translateY(-1px)}button:disabled{opacity:.55;cursor:not-allowed;transform:none;box-shadow:none}
@@ -107,7 +108,6 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8
 </main>
 <footer class="site-footer">Quiz Matematica · Piattaforma didattica</footer>
 <script>
-
 "use strict";
 const API_URL="https://quiz-api.basketnotes.workers.dev";
 function leggiQuizId(){
@@ -117,7 +117,9 @@ function leggiQuizId(){
  if(!match)return null;
  try{return decodeURIComponent(match[1]);}catch{return null;}
 }
+const params=new URLSearchParams(window.location.search);
 const quizId=leggiQuizId();
+const assignmentId=params.get("assegnazione_id");
 const accessPanel=document.getElementById("accessPanel"),quizPanel=document.getElementById("quizPanel"),resultPanel=document.getElementById("resultPanel");
 const studentForm=document.getElementById("studentForm"),continueButton=document.getElementById("continueButton"),statusBox=document.getElementById("status");
 const quizForm=document.getElementById("quizForm"),questionsContainer=document.getElementById("questionsContainer"),submitButton=document.getElementById("submitButton"),quizStatus=document.getElementById("quizStatus");
@@ -134,28 +136,90 @@ async function leggiRisposta(response){
  if(!response.ok)throw new Error(data.error||`Errore del server (${response.status}).`);
  return data;
 }
+function addChoice(container,name,value,text,type="radio"){
+ const label=document.createElement("label");label.className="option";
+ const input=document.createElement("input");input.type=type;input.name=name;input.value=String(value);
+ const span=document.createElement("span");span.textContent=text;label.append(input,span);container.appendChild(label);
+ input.addEventListener("change",aggiornaProgresso);return input;
+}
+function makeInput(type="text",placeholder=""){
+ const input=document.createElement("input");input.type=type;input.placeholder=placeholder;input.addEventListener("input",aggiornaProgresso);return input;
+}
+function renderQuestion(q,index){
+ const card=document.createElement("section");card.className="question-card";card.dataset.qid=String(q.id);
+ const number=document.createElement("div");number.className="question-number";number.textContent=`Domanda ${index+1} di ${currentQuestions.length}`;
+ const text=document.createElement("div");text.className="question-text";text.textContent=q.testo;card.append(number,text);
+ if(q.istruzioni){const ins=document.createElement("p");ins.className="quiz-meta";ins.textContent=q.istruzioni;card.append(ins);}
+ const points=document.createElement("p");points.className="quiz-meta";points.textContent=`Punteggio: ${q.punteggio} ${Number(q.punteggio)===1?"punto":"punti"}`;card.append(points);
+ const body=document.createElement("div");body.className="answer-area";body.dataset.type=q.tipo;
+ const c=q.configurazione||{};
+ if(q.tipo==="scelta_singola"||q.tipo==="scelta_multipla"){
+  const options=Array.isArray(c.opzioni)?c.opzioni:[];
+  options.forEach((o,i)=>addChoice(body,`q-${q.id}`,typeof o==="string"?String(i):o.id,typeof o==="string"?o:o.testo,q.tipo==="scelta_singola"?"radio":"checkbox"));
+  if(q.tipo==="scelta_multipla"){const hint=document.createElement("p");hint.className="quiz-meta";hint.textContent=`Seleziona da ${c.selezione_minima??1} a ${c.selezione_massima??options.length} risposte.`;body.prepend(hint);}
+ }else if(q.tipo==="vero_falso"){
+  addChoice(body,`q-${q.id}`,"vero","Vero");addChoice(body,`q-${q.id}`,"falso","Falso");
+ }else if(q.tipo==="risposta_numerica"){
+  const input=makeInput("text",c.formato==="frazione"?"Es. 3/4":c.formato==="percentuale"?"Es. 25%":"Inserisci un numero");input.dataset.role="numeric";input.inputMode="decimal";body.append(input);
+ }else if(q.tipo==="risposta_aperta"){
+  const area=document.createElement("textarea");area.placeholder="Scrivi la tua risposta…";area.maxLength=Number(c.lunghezza_massima)||5000;area.addEventListener("input",aggiornaProgresso);body.append(area);
+ }else if(q.tipo==="completamento"){
+  (c.campi||[]).forEach((field,i)=>{const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.textContent=field.etichetta||field.testo||`Campo ${i+1}`;const input=makeInput(field.tipo==="numerico"?"number":"text","Completa…");input.dataset.fieldId=field.id;wrap.append(label,input);body.append(wrap);});
+ }else if(q.tipo==="associazione"){
+  (c.elementi_sinistra||[]).forEach((item,i)=>{const wrap=document.createElement("div");wrap.className="field";const label=document.createElement("label");label.textContent=item.testo;const select=document.createElement("select");select.dataset.leftId=item.id;const empty=document.createElement("option");empty.value="";empty.textContent="Seleziona associazione";select.append(empty);(c.elementi_destra||[]).forEach(right=>{const option=document.createElement("option");option.value=right.id;option.textContent=right.testo;select.append(option);});select.addEventListener("change",aggiornaProgresso);wrap.append(label,select);body.append(wrap);});
+ }else{
+  const unsupported=document.createElement("p");unsupported.textContent="Tipologia di domanda non supportata.";body.append(unsupported);
+ }
+ card.append(body);return card;
+}
+function renderQuestions(){questionsContainer.replaceChildren();currentQuestions.forEach((q,i)=>questionsContainer.appendChild(renderQuestion(q,i)));aggiornaProgresso();}
+function getAnswer(q){
+ const card=questionsContainer.querySelector(`[data-qid="${CSS.escape(String(q.id))}"]`);if(!card)return null;const area=card.querySelector(".answer-area");
+ if(q.tipo==="scelta_singola"||q.tipo==="vero_falso"){const v=area.querySelector("input:checked");return v?v.value:null;}
+ if(q.tipo==="scelta_multipla"){const values=[...area.querySelectorAll("input:checked")].map(x=>x.value);return values.length?values:null;}
+ if(q.tipo==="risposta_numerica"){const v=area.querySelector("input").value.trim();if(!v)return null;const n=Number(v.replace(",","."));return Number.isFinite(n)?n:v;}
+ if(q.tipo==="risposta_aperta")return area.querySelector("textarea").value.trim()||null;
+ if(q.tipo==="completamento"){const out={};area.querySelectorAll("input[data-field-id]").forEach(x=>{if(x.value.trim())out[x.dataset.fieldId]=x.value.trim();});return Object.keys(out).length?out:null;}
+ if(q.tipo==="associazione"){const out={};area.querySelectorAll("select[data-left-id]").forEach(x=>{if(x.value)out[x.dataset.leftId]=x.value;});return Object.keys(out).length?out:null;}
+ return null;
+}
+function hasAnswer(q){const a=getAnswer(q);if(a===null||a===undefined)return false;if(Array.isArray(a))return a.length>0;if(typeof a==="object")return Object.keys(a).length>0;return String(a).trim()!=="";}
 function aggiornaProgresso(){
- const answered=currentQuestions.filter(q=>quizForm.querySelector(`input[name="question-${q.id}"]:checked`)).length;
- const total=currentQuestions.length,percentage=total?(answered/total)*100:0;
+ const answered=currentQuestions.filter(hasAnswer).length,total=currentQuestions.length,percentage=total?answered/total*100:0;
  document.getElementById("progressBar").style.width=`${percentage}%`;
  document.getElementById("progressTrack").setAttribute("aria-valuenow",String(Math.round(percentage)));
  document.getElementById("progressText").textContent=`${answered} domande completate su ${total}`;
 }
-function mostraDomande(questions){
- questionsContainer.innerHTML="";
- questions.forEach((question,index)=>{
+function answerText(q,a){
+ if(a===null||a===undefined)return "Nessuna risposta";const c=q.configurazione||{};
+ if(q.tipo==="scelta_singola"||q.tipo==="scelta_multipla"){const ids=Array.isArray(a)?a:[a];return ids.map(id=>c.opzioni?.find(o=>String(o.id)===String(id))?.testo??id).join("; ");}
+ if(q.tipo==="vero_falso")return String(a)==="vero"?"Vero":"Falso";
+ if(q.tipo==="completamento")return Object.entries(a).map(([id,v])=>`${c.campi?.find(x=>x.id===id)?.etichetta||id}: ${v}`).join(" · ");
+ if(q.tipo==="associazione")return Object.entries(a).map(([id,v])=>`${c.elementi_sinistra?.find(x=>x.id===id)?.testo||id} → ${c.elementi_destra?.find(x=>x.id===v)?.testo||v}`).join(" · ");
+ return String(a);
+}
+function solutionText(q){
+ const s=q.soluzione||{},c=q.configurazione||{};
+ if(q.tipo==="scelta_singola"||q.tipo==="scelta_multipla")return (s.valori||[]).map(id=>c.opzioni?.find(o=>String(o.id)===String(id))?.testo??id).join("; ");
+ if(q.tipo==="vero_falso")return s.valori?.[0]||"";
+ if(q.tipo==="risposta_numerica")return String(s.valore);
+ if(q.tipo==="risposta_aperta")return s.risposta_attesa||"La risposta sarà valutata dal docente.";
+ if(q.tipo==="completamento")return Object.entries(s.valori||{}).map(([id,v])=>`${c.campi?.find(x=>x.id===id)?.etichetta||id}: ${(Array.isArray(v)?v:[v]).join(" / ")}`).join(" · ");
+ if(q.tipo==="associazione")return (s.associazioni||[]).map(x=>`${c.elementi_sinistra?.find(y=>y.id===x.da)?.testo||x.da} → ${c.elementi_destra?.find(y=>y.id===x.a)?.testo||x.a}`).join(" · ");
+ return "Soluzione non disponibile.";
+}
+function renderReview(items){
+ reviewContainer.replaceChildren();items.forEach((q,i)=>{
   const card=document.createElement("section");card.className="question-card";
-  const number=document.createElement("div");number.className="question-number";number.textContent=`Domanda ${index+1} di ${questions.length}`;
-  const text=document.createElement("div");text.className="question-text";text.textContent=question.testo;
-  card.append(number,text);
-  question.opzioni.forEach((optionText,optionIndex)=>{
-   const label=document.createElement("label");label.className="option";
-   const radio=document.createElement("input");radio.type="radio";radio.name=`question-${question.id}`;radio.value=String(optionIndex);radio.addEventListener("change",aggiornaProgresso);
-   const option=document.createElement("span");option.textContent=optionText;label.append(radio,option);card.appendChild(label);
-  });
-  questionsContainer.appendChild(card);
+  const number=document.createElement("div");number.className="question-number";number.textContent=`Domanda ${i+1} · ${q.punteggio} punti`;
+  const text=document.createElement("div");text.className="question-text";text.textContent=q.testo;
+  const student=document.createElement("div");student.className="option";student.textContent=`La tua risposta: ${answerText(q,q.risposta_studente)}`;
+  const solution=document.createElement("div");solution.className="option correct";solution.textContent=`Soluzione: ${solutionText(q)}`;
+  card.append(number,text,student,solution);
+  if(q.spiegazione){const explanation=document.createElement("div");explanation.className="explanation";explanation.textContent=`Spiegazione: ${q.spiegazione}`;card.append(explanation);}
+  if(q.valutazione){const score=document.createElement("p");score.className="quiz-meta";score.textContent=`Punteggio: ${q.valutazione.punteggio_ottenuto} / ${q.valutazione.punteggio_massimo} · ${q.valutazione.esito||""}`;card.append(score);}
+  reviewContainer.append(card);
  });
- aggiornaProgresso();
 }
 studentForm.addEventListener("submit",async event=>{
  event.preventDefault();if(!quizId||continueButton.disabled)return;
@@ -163,28 +227,26 @@ studentForm.addEventListener("submit",async event=>{
  if(!nome||!cognome){mostraMessaggio(statusBox,"Inserisci sia il nome sia il cognome.","error");return;}
  continueButton.disabled=true;continueButton.textContent="Avvio in corso…";mostraMessaggio(statusBox,"Contatto il server e preparo la prova…");
  try{
-  const response=await fetch(`${API_URL}/public/quiz/${encodeURIComponent(quizId)}/start`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome,cognome})});
+  const suffix=assignmentId?`?assegnazione_id=${encodeURIComponent(assignmentId)}`:"";
+  const response=await fetch(`${API_URL}/public/quiz/${encodeURIComponent(quizId)}/start${suffix}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({nome,cognome})});
   const data=await leggiRisposta(response);
-  if(!data.success||!data.tentativo_id||!Array.isArray(data.domande))throw new Error("La risposta del server non contiene i dati necessari per iniziare.");
-  if(data.domande.length===0)throw new Error("Il quiz non contiene domande.");
+  if(!data.success||!data.tentativo_id||!Array.isArray(data.domande)||!data.domande.length)throw new Error("Il server non ha restituito domande valide per iniziare.");
   attemptId=data.tentativo_id;currentQuestions=data.domande;
   document.getElementById("quizTitle").textContent=data.quiz?.titolo||"Quiz di matematica";
   document.getElementById("quizMeta").textContent=data.quiz?.classe?`Classe: ${data.quiz.classe}`:"";
-  mostraDomande(currentQuestions);accessPanel.classList.add("hidden");quizPanel.classList.remove("hidden");
-  document.title=`${data.quiz?.titolo||"Quiz"} · Quiz Matematica`;
+  renderQuestions();accessPanel.classList.add("hidden");quizPanel.classList.remove("hidden");document.title=`${data.quiz?.titolo||"Quiz"} · Quiz Matematica`;
  }catch(error){mostraMessaggio(statusBox,error.message||"Non è stato possibile avviare il quiz.","error");continueButton.disabled=false;continueButton.textContent="Riprova";}
 });
 quizForm.addEventListener("submit",async event=>{
  event.preventDefault();if(!attemptId||submitted||submitButton.disabled)return;
- const unanswered=currentQuestions.filter(q=>!quizForm.querySelector(`input[name="question-${q.id}"]:checked`)).length;
+ const unanswered=currentQuestions.filter(q=>!hasAnswer(q)).length;
  if(unanswered>0&&!window.confirm(`Hai lasciato senza risposta ${unanswered} ${unanswered===1?"domanda":"domande"}. Vuoi consegnare comunque?`))return;
- const risposte={};
- currentQuestions.forEach(q=>{const selected=quizForm.querySelector(`input[name="question-${q.id}"]:checked`);if(selected)risposte[String(q.id)]=Number(selected.value);});
+ const risposte={};currentQuestions.forEach(q=>{risposte[String(q.id)]=getAnswer(q);});
  submitButton.disabled=true;submitButton.textContent="Consegna in corso…";mostraMessaggio(quizStatus,"Il server sta correggendo la prova…");
  try{
   const response=await fetch(`${API_URL}/public/attempts/${encodeURIComponent(attemptId)}/submit`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({risposte})});
   const data=await leggiRisposta(response);if(!data.success)throw new Error("Il server non ha confermato la consegna.");
-  submitted=true;scoreValue.textContent=`${data.punteggio} / ${data.totale}`;scoreCaption.textContent=`Risultato: ${data.percentuale}%`;
+  submitted=true;scoreValue.textContent=`${data.punteggio} / ${data.totale}`;scoreCaption.textContent=`Risultato: ${Number(data.percentuale).toFixed(2)}%`;
   quizPanel.classList.add("hidden");resultPanel.classList.remove("hidden");document.title="Risultato · Quiz Matematica";
  }catch(error){mostraMessaggio(quizStatus,error.message||"Errore durante la consegna.","error");submitButton.disabled=false;submitButton.textContent="Riprova la consegna";}
 });
@@ -194,29 +256,11 @@ showSolutionsButton.addEventListener("click",async()=>{
  try{
   const response=await fetch(`${API_URL}/public/attempts/${encodeURIComponent(attemptId)}/result`),data=await leggiRisposta(response);
   if(!data.success||!Array.isArray(data.domande))throw new Error("Il server non ha restituito le soluzioni.");
-  reviewContainer.innerHTML="";
-  data.domande.forEach((q,index)=>{
-   const card=document.createElement("section");card.className="question-card";
-   const number=document.createElement("div");number.className="question-number";number.textContent=`Domanda ${index+1}`;
-   const text=document.createElement("div");text.className="question-text";text.textContent=q.testo;card.append(number,text);
-   q.opzioni.forEach((optionText,optionIndex)=>{
-    const option=document.createElement("div");option.className="option";
-    if(optionIndex===q.risposta_corretta)option.classList.add("correct");else if(optionIndex===q.risposta_data)option.classList.add("incorrect");
-    const marker=document.createElement("span");marker.textContent=optionIndex===q.risposta_corretta?"✓ ":optionIndex===q.risposta_data?"✕ ":"";
-    const label=document.createElement("span");label.textContent=optionText;option.append(marker,label);card.appendChild(option);
-   });
-   const outcome=document.createElement("p");outcome.className="quiz-meta";
-   outcome.textContent=q.corretta?"Risposta corretta":q.risposta_data===null?"Nessuna risposta selezionata":"Risposta non corretta";card.appendChild(outcome);
-   if(q.spiegazione){const explanation=document.createElement("div");explanation.className="explanation";explanation.textContent=`Spiegazione: ${q.spiegazione}`;card.appendChild(explanation);}
-   reviewContainer.appendChild(card);
-  });
-  solutionsLoaded=true;mostraMessaggio(resultStatus,"Soluzioni caricate correttamente.","success");showSolutionsButton.classList.add("hidden");
+  renderReview(data.domande);solutionsLoaded=true;mostraMessaggio(resultStatus,"Soluzioni caricate correttamente.","success");showSolutionsButton.classList.add("hidden");
  }catch(error){mostraMessaggio(resultStatus,error.message||"Non è stato possibile caricare le soluzioni.","error");showSolutionsButton.disabled=false;showSolutionsButton.textContent="Riprova a visualizzare le soluzioni";}
 });
-if(!quizId){
- studentForm.hidden=true;mostraMessaggio(statusBox,"ID del quiz mancante o non valido. Torna al catalogo e seleziona una prova.","error");continueButton.disabled=true;
-}else mostraMessaggio(statusBox,`Quiz selezionato: ${quizId}. Inserisci nome e cognome per iniziare.`);
-
+if(!quizId){studentForm.hidden=true;mostraMessaggio(statusBox,"ID del quiz mancante o non valido. Torna al catalogo e seleziona una prova.","error");continueButton.disabled=true;}
+else mostraMessaggio(statusBox,`Quiz selezionato: ${quizId}. Inserisci nome e cognome per iniziare.`);
 </script>
 </body>
 </html>
