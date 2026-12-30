@@ -21,8 +21,10 @@ main{width:min(100% - 36px,850px);margin:38px auto 52px;flex:1}
 .panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:clamp(23px,4vw,38px);box-shadow:var(--shadow)}
 .eyebrow{display:flex;align-items:center;gap:9px;color:var(--blue);text-transform:uppercase;font-size:11px;font-weight:800;letter-spacing:.14em}
 .eyebrow:before{content:"";width:22px;height:2px;border-radius:3px;background:var(--bright)}
-.eyebrow.in-progress{color:var(--blue)}.eyebrow.in-progress:before{background:var(--bright)}
-.eyebrow.delivered{color:#287B72}.eyebrow.delivered:before{background:#36A394}
+.eyebrow.in-progress,.eyebrow.delivered{color:var(--blue)}
+.eyebrow.in-progress:before,.eyebrow.delivered:before{background:var(--bright)}
+.state-icon{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex:0 0 16px;color:currentColor}
+.state-icon svg{display:block;width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 h1{font-family:Manrope,sans-serif;color:var(--deep);font-size:clamp(27px,4vw,37px);letter-spacing:-.05em;line-height:1.15;margin:12px 0 11px}
 h2{font-family:Manrope,sans-serif;color:var(--deep);letter-spacing:-.035em;margin-top:0}
 .intro{color:var(--muted);line-height:1.65;margin:0 0 27px;max-width:690px}
@@ -49,7 +51,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8
 .option:hover{background:#F2F8FC;border-color:#A9CFE5}.option input{margin-top:4px;flex:0 0 auto;accent-color:var(--blue)}
 .option.correct{border-color:#8FD0AA;background:var(--green-bg);color:#145B36}.option.incorrect{border-color:#E9AAB0;background:var(--red-bg);color:#8F2933}.option.partial{border-color:#E8C77A;background:#FFF7E5;color:#80520A}.review-score{margin:10px 0 0;padding:2px 0;font-weight:600}.review-score.correct{color:var(--green)}.review-score.incorrect{color:var(--red)}.review-score.partial{color:#94600B}
 .explanation{margin-top:12px;padding:14px 15px;border-radius:10px;background:#F1F6FA;color:#35516A;line-height:1.6;white-space:pre-wrap;border-left:3px solid #8CBBD8}
-.score{font-family:Manrope,sans-serif;font-size:clamp(38px,8vw,56px);font-weight:800;letter-spacing:-.055em;color:var(--navy);margin:13px 0 4px}
+.score{font-family:Manrope,sans-serif;font-size:clamp(38px,8vw,56px);font-weight:800;letter-spacing:-.055em;color:var(--navy);margin:13px 0 4px}.score.score-good{color:var(--green)}.score.score-low{color:var(--red)}.score.score-mid{color:#94600B}
 .score-caption{color:var(--muted);margin:0 0 20px;font-weight:600}
 .actions{margin-top:22px}
 @media(min-width:650px){#studentForm{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}#studentForm button{grid-column:1/-1;margin-top:14px}}
@@ -92,7 +94,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8
   <a class="back" href="/">← Torna al catalogo</a>
 </section>
 <section id="quizPanel" class="panel hidden">
-  <div class="eyebrow in-progress">Prova in corso</div><h1 id="quizTitle">Quiz</h1><p id="quizMeta" class="quiz-meta"></p>
+  <div class="eyebrow in-progress"><span class="state-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>Prova in corso</div><h1 id="quizTitle">Quiz</h1><p id="quizMeta" class="quiz-meta"></p>
   <div class="progress-shell">
     <div class="progress-top"><span>Avanzamento della prova</span><span id="progressText">0 domande completate</span></div>
     <div id="progressTrack" class="progress-track" role="progressbar" aria-label="Avanzamento del quiz" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progressBar" class="progress-bar"></div></div>
@@ -101,7 +103,7 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #9BD8
   <div id="quizStatus" class="notice hidden" role="status" aria-live="polite"></div>
 </section>
 <section id="resultPanel" class="panel hidden">
-  <div class="eyebrow delivered">Prova consegnata</div><h1>Il tuo risultato</h1><div id="scoreValue" class="score"></div><p id="scoreCaption" class="score-caption"></p>
+  <div class="eyebrow delivered"><span class="state-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="m8 12 2.6 2.6L16.5 9"></path></svg></span>Prova consegnata</div><h1>Il tuo risultato</h1><div id="scoreValue" class="score"></div><p id="scoreCaption" class="score-caption"></p>
   <div class="notice delivery-notice">La prova è stata registrata correttamente. Puoi consultare le risposte corrette e le spiegazioni quando sei pronto.</div>
   <div class="actions"><button id="showSolutionsButton" type="button">Visualizza soluzioni <span aria-hidden="true">→</span></button></div>
   <div id="resultStatus" class="notice hidden" role="status" aria-live="polite"></div><div id="reviewContainer"></div>
@@ -257,7 +259,7 @@ quizForm.addEventListener("submit",async event=>{
  try{
   const response=await fetch(`${API_URL}/public/attempts/${encodeURIComponent(attemptId)}/submit`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({risposte})});
   const data=await leggiRisposta(response);if(!data.success)throw new Error("Il server non ha confermato la consegna.");
-  submitted=true;scoreValue.textContent=`${data.punteggio} / ${data.totale}`;scoreCaption.textContent=`Risultato: ${Number(data.percentuale).toFixed(2)}%`;
+  submitted=true;const percentuale=Number(data.percentuale);scoreValue.textContent=`${data.punteggio} / ${data.totale}`;scoreValue.classList.remove("score-good","score-mid","score-low");scoreValue.classList.add(percentuale>=100?"score-good":percentuale<=0?"score-low":"score-mid");scoreCaption.textContent=`Risultato: ${percentuale.toFixed(2)}%`;
   quizPanel.classList.add("hidden");resultPanel.classList.remove("hidden");document.title="Risultato · Quiz Matematica";
  }catch(error){mostraMessaggio(quizStatus,error.message||"Errore durante la consegna.","error");submitButton.disabled=false;submitButton.textContent="Riprova la consegna";}
 });
